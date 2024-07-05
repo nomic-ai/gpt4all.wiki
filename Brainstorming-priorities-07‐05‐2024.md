@@ -1,0 +1,1 @@
+* Get rid of GPT-J and resolve this todo ```// TODO(cebtenzzre): replace this with llama_kv_cache_seq_shift for llamamodel (GPT-J needs this as-is)``` to ensure we have a better experience for handling context length of models
