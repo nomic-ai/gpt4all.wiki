@@ -4,3 +4,5 @@
 * Parsing of gguf files in GPT4All so we can give proper settings to downloaded models
 * Get translations setup so users can contribute new translations
 * Get regression tests setup so we can finally start to test our new work
+* Add GPT4All to the huggingface hub menu for starting a new model in a single instance of desktop GPT4All
+* Add support for Occam's Vulkan backend supporting all quants to GPT4All
