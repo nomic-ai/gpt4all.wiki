@@ -1,7 +1,5 @@
-
-# LLM Benchmarks Explained  
-
-  LLM benchmarks are standardized tests or tasks designed to evaluate the performance of large language models across various capabilities. These benchmarks help researchers and developers compare different models, track progress in the field, and identify areas for improvement. These benchmarks provide valuable insights into the strengths and weaknesses of different LLMs. However, it's important to note that performance on these benchmarks doesn't necessarily translate directly to real-world performance, and the field is constantly evolving with new and more challenging benchmarks being developed.  
+  
+LLM benchmarks are standardized tests or tasks designed to evaluate the performance of large language models across various capabilities. These benchmarks help researchers and developers compare different models, track progress in the field, and identify areas for improvement. These benchmarks provide valuable insights into the strengths and weaknesses of different LLMs. However, it's important to note that performance on these benchmarks doesn't necessarily translate directly to real-world performance, and the field is constantly evolving with new and more challenging benchmarks being developed.  
  
  ## Important LLM benchmarks:  
 
