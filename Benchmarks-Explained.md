@@ -33,4 +33,4 @@ LLM benchmarks are standardized tests or tasks designed to evaluate the performa
 
   [LAMBADA (LAnguage Modeling Broadened to Account for Discourse Aspects)](https://huggingface.co/datasets/cimec/lambada): Tests the model's ability to understand long-range dependencies in text by predicting the last word of a given passage.  
 
-  [HumanEval](https://huggingface.co/datasets/openai/openai_humaneval): A coding benchmark that evaluates a model's ability to generate functionally correct Python code based on docstrings.  
+  [HumanEval](https://huggingface.co/datasets/openai/openai_humaneval): A coding benchmark that evaluates a model's ability to generate functionally correct Python code based on docstrings which mush then pass included tests.  
