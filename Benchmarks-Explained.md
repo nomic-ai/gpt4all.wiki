@@ -33,6 +33,6 @@
 
   [SQuAD (Stanford Question Answering Dataset)](https://huggingface.co/datasets/rajpurkar/squad): A reading comprehension dataset consisting of questions posed on a set of Wikipedia articles.  
 
-  [LAMBADA (Language Model Benchmark for Dialogue-Based AI)](https://huggingface.co/datasets/cimec/lambada): Tests the model's ability to understand long-range dependencies in text by predicting the last word of a given passage.  
+  [LAMBADA (LAnguage Modeling Broadened to Account for Discourse Aspects)](https://huggingface.co/datasets/cimec/lambada): Tests the model's ability to understand long-range dependencies in text by predicting the last word of a given passage.  
 
   [HumanEval](https://huggingface.co/datasets/openai/openai_humaneval): A coding benchmark that evaluates a model's ability to generate functionally correct Python code based on docstrings.  
