@@ -22,7 +22,7 @@ Generative AI has rapidly transformed how we interact with technology, from craf
    - <a id="lora" /> LoRA: Low-Rank Adaptation, a variant of Fine-tuning which requires less computational resources compared to full fine-tuning.
    - <a id="dataset" /> Dataset: The training data used to teach an LLM patterns and information during its training phase.  
  - <a id="rag" /> R.A.G. (Retrieval-Augmented Generation): A technique that combines information retrieval from external sources with the generative capabilities of an LLM to produce more accurate and up-to-date responses.  
-   - <a id="embeddings" /><details><summary> Embeddings: You can imagine Embeddings are like digital maps of words or phrases. They turn text into lists of numbers (vectors) that computers can easily work with.  </summary>     
+   - <details><summary><a id="embeddings" /> Embeddings: You can imagine Embeddings are like digital maps of words or phrases. They turn text into lists of numbers (vectors) that computers can easily work with.  </summary>     
         These number lists are designed to capture the meaning of the words, so that words with similar meanings have similar number patterns.  
         <br>
         For example, in this number-based representation:  
