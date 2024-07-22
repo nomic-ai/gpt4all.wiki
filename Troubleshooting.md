@@ -1,4 +1,3 @@
-# Troubleshooting
 Sometimes things don't go as planned, and that's where we're here to help you troubleshoot any issues you may be experiencing with our chat interface. Below are some common problems users encounter and their solutions.
 
 ### GPT4All-Chat User Interface  
