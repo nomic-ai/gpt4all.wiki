@@ -13,6 +13,8 @@
 > [!NOTE]
 > Join the search for the best system prompt in our Discord thread.  
 > [Web-Search-Beta-Release-Prompt-Engineering](https://discord.com/channels/1076964370942267462/1266166982873452566)  
+> "The only good bug is a <s>dead</s> one!" Join the fight in this discussion.  
+> [Web-Search-Beta-Release-Bugs](https://github.com/nomic-ai/gpt4all/discussions/2738)
 ## Steps to setup
 
 <a id="1"> 1.</a> Install via the beta release located here: [v3.1.0-web_search_beta](https://github.com/nomic-ai/gpt4all/releases/tag/v3.1.0-web_search_beta)  
