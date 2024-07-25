@@ -33,19 +33,18 @@
 
 <img src="https://github.com/user-attachments/assets/28b7a899-6487-4334-afdc-086bb9d9e3ef" width="300" />
 
-```
-<|start_header_id|>system<|end_header_id|>
-Environment: ipython
-Tools: brave_search
-
-Cutting Knowledge Date: December 2023
-Today Date: 25 Jul 2024
-
-You are a helpful assistant.<|eot_id|>
+><|start_header_id|>system<|end_header_id|>  
+>Environment: ipython 
+>Tools: brave_search 
+> 
+>Cutting Knowledge Date: December 2023 
+>Today Date: 25 Jul 2024 
+> 
+>You are a helpful assistant.<|eot_id|> 
 
 9) Go to the chat view and load the Llama 3.1 8B Instruct model and type in:
 
-```﻿Search the web and tell me who the 44th president of the United States was
+`﻿Search the web and tell me who the 44th president of the United States was`
 
 10) You should see this:
 
