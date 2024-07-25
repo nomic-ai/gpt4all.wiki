@@ -2,10 +2,16 @@
 
 <img src="https://github.com/user-attachments/assets/1cf8bab5-d4e5-4b8a-9cc2-dbad8cf19923" width="600" />
 
+
+> [!IMPORTANT]
+> You will need a Credit Card for the FREE API access.
 ## Steps to setup
 
 1) Install via the beta release located here: TBD
-2) Sign up for a free Brave search AI API Key: https://brave.com/search/api/
+2) Sign up for a free Brave search AI API Key: https://brave.com/search/api/  
+[Get Started for FREE](https://api.search.brave.com/register)
+
+![Screenshot 2024-07-25 164037](https://github.com/user-attachments/assets/0ebd3f55-2395-4969-8b90-18660e7117dd)
 
 <img src="https://github.com/user-attachments/assets/a450c2d9-0f82-48d0-90f8-b17ea97e2e8c" width="300" />
 
