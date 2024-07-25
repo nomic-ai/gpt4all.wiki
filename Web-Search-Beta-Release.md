@@ -9,13 +9,14 @@
 
 1) Install via the beta release located here: TBD
 2) Sign up for a free Brave search AI API Key: https://brave.com/search/api/  
-[Get Started for FREE](https://api.search.brave.com/register)
+Jump straight to [Get started for FREE](https://api.search.brave.com/register)
 
 ![Screenshot 2024-07-25 164037](https://github.com/user-attachments/assets/0ebd3f55-2395-4969-8b90-18660e7117dd)
 
-<img src="https://github.com/user-attachments/assets/a450c2d9-0f82-48d0-90f8-b17ea97e2e8c" width="300" />
+![image](https://github.com/user-attachments/assets/a134300f-44f8-45e8-8eeb-c0196a294004)
 
 3) Once you have your account login and click on API Keys:
+
 
 <img src="https://github.com/user-attachments/assets/9eb445d2-9bde-4920-9f0f-ce97156be2b9" width="300" />
 
