@@ -33,7 +33,8 @@
 
 <img src="https://github.com/user-attachments/assets/28b7a899-6487-4334-afdc-086bb9d9e3ef" width="300" />
 
-```<|start_header_id|>system<|end_header_id|>
+```
+<|start_header_id|>system<|end_header_id|>
 Environment: ipython
 Tools: brave_search
 
