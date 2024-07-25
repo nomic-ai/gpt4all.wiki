@@ -29,3 +29,15 @@
 
 <img src="https://github.com/user-attachments/assets/b378c0e8-c68e-4db6-9179-39abe7349f04" width="300" />
 
+8) Download the Llama 3.1 8B Instruct model and edit the system prompt
+
+<img src="https://github.com/user-attachments/assets/28b7a899-6487-4334-afdc-086bb9d9e3ef" width="300" />
+
+```<|start_header_id|>system<|end_header_id|>
+Environment: ipython
+Tools: brave_search
+
+Cutting Knowledge Date: December 2023
+Today Date: 25 Jul 2024
+
+You are a helpful assistant.<|eot_id|>
