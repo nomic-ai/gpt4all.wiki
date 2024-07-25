@@ -7,7 +7,7 @@
 > You will need a Credit Card for the FREE API access.
 ## Steps to setup
 
-1) Install via the beta release located here: TBD
+1) Install via the beta release located here: [v3.1.0-web_search_beta](https://github.com/nomic-ai/gpt4all/releases/tag/v3.1.0-web_search_beta)
 2) Sign up for a free Brave search AI API Key: https://brave.com/search/api/  
 Jump straight to [Get started for FREE](https://api.search.brave.com/register)
 
@@ -15,41 +15,47 @@ Jump straight to [Get started for FREE](https://api.search.brave.com/register)
 
 ![image](https://github.com/user-attachments/assets/a134300f-44f8-45e8-8eeb-c0196a294004)
 
-3) Once you have your account login and click on API Keys:
+Ensure you verify your email. Then "login".  
+![Screenshot 2024-07-25 164414](https://github.com/user-attachments/assets/2ec939f9-be93-4d7c-8ee3-fc73b14d302a)
+
+At the Welcome screen you first need a free "subscription". (Credit Card Required)
+![Screenshot 2024-07-25 164550](https://github.com/user-attachments/assets/0c688343-0a8b-4294-a832-adf3cb2822e9)
+
+Choose <ins>Data for AI</ins> then "Free AI" and click (Subscribe) at the bottom.  
+![Screenshot 2024-07-25 164639](https://github.com/user-attachments/assets/86a6f6a8-6fa0-4b8a-ac1e-bb94b5bdbaed)
+
+Next we add an API key, click this button (+ Add API key).  
+![Screenshot 2024-07-25 164559](https://github.com/user-attachments/assets/c1308ff8-7171-4801-93ac-66223c30becb)
+
+Name it GPT4All then select the "Free AI" option.  
+![Screenshot 2024-07-25 165505](https://github.com/user-attachments/assets/8b50a6e2-54c8-495d-be0e-a9071505841d)
+
+Copy the newly created key by clicking "copy"  
+![Screenshot 2024-07-25 165551](https://github.com/user-attachments/assets/44be4e94-38c4-42d8-9fce-44312e1009ef)
+
+Paste this key in the Tools Settings in GPT4All  
+![image](https://github.com/user-attachments/assets/1b45d1fb-9751-4373-b282-6b48997554a4)
+
+Download the Llama 3.1 8B Instruct model provided here, if you don't have it already.  
+![image](https://github.com/user-attachments/assets/f9ac133d-3a64-46d6-a409-3540c71cdd6b)
+
+Copy the following system prompt for the brave api access.
+```
+<|start_header_id|>system<|end_header_id|>
+Environment: ipython
+Tools: brave_search
+
+Cutting Knowledge Date: December 2023
+Today Date: 25 Jul 2024
+
+You are a helpful assistant.<|eot_id|> 
+```
+
+Paste this into the model settings for the system prompt.  
+![image](https://github.com/user-attachments/assets/4eac0969-c1fe-471b-9513-3dfce66d5228)
 
 
-<img src="https://github.com/user-attachments/assets/9eb445d2-9bde-4920-9f0f-ce97156be2b9" width="300" />
-
-4) Click on the `Add API key` button
-
-<img src="https://github.com/user-attachments/assets/de245ca5-59ab-41ea-babe-b4071b9673f2" width="400" />
-
-5) Make sure to create a 'Free AI' key
-
-<img src="https://github.com/user-attachments/assets/1d981805-8bc9-481d-9d08-5681a909d3bf" width="300" />
-
-6) Copy the newly created key
-
-<img src="https://github.com/user-attachments/assets/1f283795-67e9-48f0-8e3b-23d0bb5c2999" width="300" />
-
-7) Paste this key in the Tools Settings in GPT4All
-
-<img src="https://github.com/user-attachments/assets/b378c0e8-c68e-4db6-9179-39abe7349f04" width="300" />
-
-8) Download the Llama 3.1 8B Instruct model and edit the system prompt
-
-<img src="https://github.com/user-attachments/assets/28b7a899-6487-4334-afdc-086bb9d9e3ef" width="300" />
-
-><|start_header_id|>system<|end_header_id|>  
->Environment: ipython 
->Tools: brave_search 
-> 
->Cutting Knowledge Date: December 2023 
->Today Date: 25 Jul 2024 
-> 
->You are a helpful assistant.<|eot_id|> 
-
-9) Go to the chat view and load the Llama 3.1 8B Instruct model and type in:
+Go to the chat view and load the Llama 3.1 8B Instruct model and type in:
 
 `﻿Search the web and tell me who the 44th president of the United States was`
 
