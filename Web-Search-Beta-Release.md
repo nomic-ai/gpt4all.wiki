@@ -3,12 +3,16 @@
 <img src="https://github.com/user-attachments/assets/1cf8bab5-d4e5-4b8a-9cc2-dbad8cf19923" width="600" />
 
 
-> [!IMPORTANT]
+> [!WARNING]
 > You will need a Credit Card for the FREE API access.
 
-> [!NOTE]
+> [!IMPORTANT]
 > We are exploring other search backends that don’t require such a process to get a key.  
 > Brave search was built in to llama 3.1 by Meta which is why we started with this. (Stay posted)
+
+> [!NOTE]
+> Join the search for the best system prompt in our Discord thread.  
+> [Web-Search-Beta-Release-Prompt-Engineering](https://discord.com/channels/1076964370942267462/1266166982873452566)  
 ## Steps to setup
 
 <a id="1"> 1.</a> Install via the beta release located here: [v3.1.0-web_search_beta](https://github.com/nomic-ai/gpt4all/releases/tag/v3.1.0-web_search_beta)  
