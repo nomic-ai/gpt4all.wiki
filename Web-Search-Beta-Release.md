@@ -42,3 +42,14 @@ Cutting Knowledge Date: December 2023
 Today Date: 25 Jul 2024
 
 You are a helpful assistant.<|eot_id|>
+
+9) Go to the chat view and load the Llama 3.1 8B Instruct model and type in:
+
+```﻿Search the web and tell me who the 44th president of the United States was
+
+10) You should see this:
+
+<img src="https://github.com/user-attachments/assets/afd3d165-e4c3-4077-a6fa-5af078e52ee7" width="300" />
+
+Enjoy and let us know of any problems or feedback on discord - https://discord.com/invite/4M2QFmTt2k
+
