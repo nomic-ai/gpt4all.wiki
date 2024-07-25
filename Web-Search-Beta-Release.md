@@ -8,6 +8,7 @@
 ## Steps to setup
 
 Install via the beta release located here: [v3.1.0-web_search_beta](https://github.com/nomic-ai/gpt4all/releases/tag/v3.1.0-web_search_beta)  
+
 Sign up for a free Brave search AI API Key: https://brave.com/search/api/  
 Jump straight to [Get started for FREE](https://api.search.brave.com/register) <<<< Click here to jump in!  
 
