@@ -61,7 +61,9 @@ You are a helpful assistant.<|eot_id|>
 ```
 
 <a id="12"> 12.</a> Paste this into the model settings for the system prompt.  
-![image](https://github.com/user-attachments/assets/4eac0969-c1fe-471b-9513-3dfce66d5228)
+![image](https://github.com/user-attachments/assets/4eac0969-c1fe-471b-9513-3dfce66d5228)  
+Do not set the context larger than 8192. (full rope scaling is coming soon)  
+![image](https://github.com/user-attachments/assets/d914893d-3e21-4565-aa9f-6a0fdfe8f400)
 
 
 <a id="13"> 13.</a> Go to the chat view and load the Llama 3.1 8B Instruct model and type in:
