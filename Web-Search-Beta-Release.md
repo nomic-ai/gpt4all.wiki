@@ -7,8 +7,8 @@
 > You will need a Credit Card for the FREE API access.
 ## Steps to setup
 
-1) Install via the beta release located here: [v3.1.0-web_search_beta](https://github.com/nomic-ai/gpt4all/releases/tag/v3.1.0-web_search_beta)
-2) Sign up for a free Brave search AI API Key: https://brave.com/search/api/  
+Install via the beta release located here: [v3.1.0-web_search_beta](https://github.com/nomic-ai/gpt4all/releases/tag/v3.1.0-web_search_beta)
+Sign up for a free Brave search AI API Key: https://brave.com/search/api/  
 Jump straight to [Get started for FREE](https://api.search.brave.com/register)
 
 ![Screenshot 2024-07-25 164037](https://github.com/user-attachments/assets/0ebd3f55-2395-4969-8b90-18660e7117dd)
@@ -59,7 +59,7 @@ Go to the chat view and load the Llama 3.1 8B Instruct model and type in:
 
 `﻿Search the web and tell me who the 44th president of the United States was`
 
-10) You should see this:
+You should see this:
 
 <img src="https://github.com/user-attachments/assets/afd3d165-e4c3-4077-a6fa-5af078e52ee7" width="300" />
 
