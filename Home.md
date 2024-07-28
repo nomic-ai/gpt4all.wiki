@@ -1,23 +1,13 @@
-Welcome to the gpt4all wiki!
-# GPT4All - Your private local LLM environment, brought to you by [NOMIC](https://www.nomic.ai/gpt4all).
+# GPT4All Wiki
+## GPT4All - Your private local LLM environment, brought to you by [NOMIC](https://www.nomic.ai/gpt4all).
 
-Welcome to the GPT4All Wiki homepage! We're excited to bring you an open-source project that allows you to run large language models (LLMs) privately on your own computer. With GPT4All, you can chat with LLMs and integrate them into your workflow without relying on cloud services.
+Welcome to the GPT4All Wiki! We're excited to bring you an open-source project that allows you to run large language models (LLMs) privately on your own computer. With GPT4All, you can chat with LLMs and integrate them into your workflow without relying on cloud services.
 <details>
 <summary>System Requirements & Installation</summary>  
 
 ### Can I Run It? 
 
 GPT4All is designed for Windows, macOS, and Linux users.  
-<details>
-<summary>Recommended</summary>
- 
- - Higher resolution will make viewing easier.
- - More RAM will allow you to run larger models with larger context.
- - A GPU (Nvidia/AMD) with more than 8gb of video memory.
-   - Nvidia CUDA will run any .gguf quantization.
-   - AMD Vulkan will run .gguf models of fp16, Q4_0, Q4_1.
-
-</details>  
 
 ### Minimum requirements:
 
@@ -28,6 +18,26 @@ GPT4All is designed for Windows, macOS, and Linux users.
   - Windows 10 or later
   - macOS High Sierra (10.13) or later
   - Ubuntu 22.04 LTS or later
+
+### Recommended
+#### Have enough RAM, because ...
+   - the large language model (LLM) should fit into RAM completely. Reason being: Trying to load a model that does not fit into your RAM triggers your machine to utilize the swap space (assuming there is one) on your harddrive (SSD/HDD) and that will slow down speed of inference substantially. In short: RAM is faster than your harddrive (HDD/SSD).
+   - chatting with the model adds to the context, which is mapped into RAM. The longer the conversation, the more RAM is required.
+   - more RAM will allow you to run larger models with larger context.
+#### Have a GPU with lots of VRAM, because ...
+   - GPU are very fast at inferenceing LLMs and in most cases faster than a regular CPU / RAM combo.
+   - We recommend at least 8GB of VRAM.
+#### Have a supported GPU:
+   * Nvidia
+      - CUDA backend
+         - will run any .gguf quantized models.
+         - available for the LocalDocs feature
+      - Vulkan Backend
+         - will run .gguf quantized models of fp16, Q4_0, Q4_1.
+   - AMD
+      - Vulkan Backend
+         - will run .gguf quantized models of fp16, Q4_0, Q4_1.
+
 
 ### Installers
 - [Download the GPT4All installer for Windows](https://gpt4all.io/installers/gpt4all-installer-win64.exe)
