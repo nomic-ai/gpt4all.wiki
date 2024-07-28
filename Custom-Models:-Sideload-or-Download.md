@@ -3,7 +3,7 @@
 > We will now walk through configuration of a Downloaded model, this is required for it to (possibly) work.  
 > Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
 
-The first step is finding the model. You here we used the "Search" feature of GPT4All.  
+The first step is finding the model. Here we used the "Search" feature of GPT4All.  
 ![Screenshot 2024-07-28 130430](https://github.com/user-attachments/assets/0f0444fc-2f14-41df-acb0-6790d42b6931)  
 (Don't download it yet!) The next step is get the information from the model card. (Don't download it yet!)  
 You need to use the information from the Model Card, "More info can be found HERE." (Note: should be changed in the future.)  
