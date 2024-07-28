@@ -5,7 +5,7 @@ Welcome to the GPT4All Wiki! We're excited to bring you an open-source project t
 <details>
 <summary>System Requirements & Installation</summary>  
 
-### Can I Run It? 
+### Can I Run It?
 
 GPT4All is designed for Windows, macOS, and Linux users.  
 
@@ -19,15 +19,18 @@ GPT4All is designed for Windows, macOS, and Linux users.
   - macOS High Sierra (10.13) or later
   - Ubuntu 22.04 LTS or later
 
-### Recommended
-#### Have enough RAM, because ...
+### Recommended hardware
+#### RAM
+**Have enough RAM, because ...**
    - the large language model (LLM) should fit into RAM completely. Reason being: Trying to load a model that does not fit into your RAM triggers your machine to utilize the swap space (assuming there is one) on your harddrive (SSD/HDD) and that will slow down speed of inference substantially. In short: RAM is faster than your harddrive (HDD/SSD).
    - chatting with the model adds to the context, which is mapped into RAM. The longer the conversation, the more RAM is required.
    - more RAM will allow you to run larger models with larger context.
-#### Have a GPU with lots of VRAM, because ...
+#### GPU
+**Have a GPU with lots of VRAM, because ...**
    - GPU are very fast at inferenceing LLMs and in most cases faster than a regular CPU / RAM combo.
    - We recommend at least 8GB of VRAM.
-#### Have a supported GPU:
+
+**Have a supported GPU:**
    * Nvidia
       - CUDA backend
          - will run any .gguf quantized models.
