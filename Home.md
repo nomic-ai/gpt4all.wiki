@@ -42,7 +42,7 @@ GPT4All is designed for Windows, macOS, and Linux users.
          - will run .gguf quantized models of fp16, Q4_0, Q4_1.
 
 
-### Installers
+### Where can I find the Installers?
 - [Download the GPT4All installer for Windows](https://gpt4all.io/installers/gpt4all-installer-win64.exe)
 - [Download the GPT4All installer for macOS](https://gpt4all.io/installers/gpt4all-installer-darwin.dmg)
 - [Download the GPT4All installer for Ubuntu](https://gpt4all.io/installers/gpt4all-installer-linux.run)
