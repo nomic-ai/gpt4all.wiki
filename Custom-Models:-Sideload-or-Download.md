@@ -3,40 +3,69 @@
 > We will now walk through configuration of a Downloaded model, this is required for it to (possibly) work.  
 > Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
 
-The first step is finding the model. Here we used the "Search" feature of GPT4All.  
+### 1. Finding the model
+In this example, we use the "Search" feature of GPT4All.  
 ![Screenshot 2024-07-28 130430](https://github.com/user-attachments/assets/0f0444fc-2f14-41df-acb0-6790d42b6931)  
-(Don't download it yet!) The next step is get the information from the model card. (Don't download it yet!)  
-You need to use the information from the Model Card, "More info can be found HERE." (Note: should be changed in the future.)  
 
-Clicking that should bring you here...  
+### 2. Finding the remote repository where the model is hosted
+Click "More info can be found HERE.", which in this example brings you to huggingface.
 ![image](https://github.com/user-attachments/assets/492ddbf4-be7c-4190-9f3f-7082e4f3b10c)
 
-So here you need to find the information you need to configure the model. (This model may be bad, it may be outdated, it may be dangerous, it may be GREAT!)  
+
+### 3. Configuring the model
+
+#### Finding the configuration - In the Model Card
+Here, you find the information that you need to configure the model.
+(This model may be outdated, it may have been a failed experiment, it may not yet be compatible with GPT4All, it may be dangerous, it may also be GREAT!)
   
 - You need to know the Prompt Template.  
-- You need to know the maximum context (128k, or is it a bad copy?)  
-- You need to know if there is a problem. See the community tab and look.  
-  
+- You need to know the maximum context (128k)
+- You need to know if there is a problem. See the community tab and look.
+
 ![image](https://github.com/user-attachments/assets/612edd95-8c54-4980-bc62-051bb41d695f)  
-Maybe this won't effect you. Though it's a good place to find out.  
-  
-So next let's find that template... Hopefully they were kind and included it. (Sometimes they are lazy and won't.)  
+Maybe this won't affect you. Though it's a good place to find out.  
+
+So next, let's find that template... Hopefully the model authors were kind and included it.
 ![image](https://github.com/user-attachments/assets/3d67eac1-77df-48cb-a41d-2bc76e5330d2)  
-This could be a good helpful template. Hopefully this works. (They don't always know what they are talking about.)  
- - Even if they show you a template it may be wrong.  
+This could be a good helpful template. Hopefully this works. Keep in mind:
+ - The model authors may not have tested their own model
+ - The model authors may not have not bothered to change their models configuration files from finetuning to inferencing workflows.
+ - Even if they show you a template it may be wrong.
  - Each model has its own tokens and its own syntax. 
-    - They are trained for these and must use them to work.
+    - The models are trained for these and one must use them to work.
     - The model uploader may not understand this either and can fail to provide a good model or a mismatching template.
+
+#### (Optional) Finding the configuration - In the configuration files
+
+Apart from the model card, there are three files that could hold relevant information for running the model.
+- config.json
+- tokenizer.config.json
+- generation.config.json
+
+Check config.json to find the capabilities (such as the maximum context length) of the model.
+Check generation.config.json to find out about the original chat template. Especially useful, if the model author failed to provide a template.
+Check all three files, if you want to quantize the model and you do need to cross-check, if the model uses the proper beginning of string (bos) and end of string (eos) tokens.
+![image](https://github.com/user-attachments/assets/9f72a714-3d68-4851-8334-f81aabac01f8)
+
+
+#### Drafting the System Prompt and Chat Template
+
 > [!IMPORTANT]  
-> These templates must be followed on a per model basis.  
+> The chat templates must be followed on a per model basis. Every model is different.
 > You can imagine them to be like magic spells.  
 > Your magic won't work if you say the wrong word. It won't work if you say it at the wrong place or time.  
 
-Next we need to use that with our format. (The format they provide is only an example.)  
-We use %1 when talking about user response content.  
-We use %2 for the assistant response content.  
+At this step, we need to combine the chat template that we found in the model card (or in the tokenizer.config.json) with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example).
+
+##### Model specific syntax:
+
+Special tokens like `<|user|>` will say the user is about to talk. `<|end|>` will tell the llm we are done with that, now continue on.  
+
+##### GPT4All syntax:
+- We use `%1` as placeholder for the content of the users prompt.
+- We use `%2` as placholder for the content of the models response.
   
-That example prompt will look like this for you...   
+That example prompt that should (in theory) be compatible with GPT4All will look like this for you...
 System Prompt:
 ```
 <|system|>
@@ -61,16 +90,17 @@ You can stuff something fun in there if you want to... (Now the chat knows my na
   
 The system prompt will define the behavior of the model when you chat. You can say "Talk like a pirate, and be sure to keep your bird quite!"  
 The prompt template will tell the model what is happening and when.  
-These are special tokens <|user|> will say the user is about to talk. <|end|> will tell the llm we are done with that now continue on.  
-%1 is our (variable) we use this to put all your chat into the call when we ask the model to read your message.  
-%2 is our (variable) we use this to send all the reply to you from the llm.   
+  
 ![image](https://github.com/user-attachments/assets/777c0ff0-33a1-4c63-8319-b00b7479efd6)
 
+
+### 4. Use proper settings
+
 Now you need to set your settings below.  
-Context is the Maximum context that you will use with the model.  
+**Context** is the maximum context that you will use with the model.  
 You need to keep it within two safe margins.   
-One, your system can only use so much memory. Using more than you have will cause crashes.  
-Two, your model is only capable of what it was trained for. Using more than that will give trash answers and gibberish.  
+  - One, your system can only use so much memory. Using more than you have will cause crashes.  
+  - Two, your model is only capable of what it was trained for. Using more than that will give trash answers and gibberish.  
 ![image](https://github.com/user-attachments/assets/fe9de537-e020-4646-9460-af108a0ab507)  
 So 128k Will translate to (1024 x 128 =131072) we are talking about computer terminology here. 1k = 1024 not 1000.  
 
