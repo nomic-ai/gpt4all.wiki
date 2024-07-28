@@ -39,8 +39,8 @@ This could be a good helpful template. Hopefully this works. Keep in mind:
 
 Apart from the model card, there are three files that could hold relevant information for running the model.
 - config.json
-- tokenizer.config.json
-- generation.config.json
+- tokenizer_config.json
+- generation_config.json
 
 Check config.json to find the capabilities (such as the maximum context length) of the model.
 Check generation.config.json to find out about the original chat template. Especially useful, if the model author failed to provide a template.
@@ -55,7 +55,7 @@ Check all three files, if you want to quantize the model and you do need to cros
 > You can imagine them to be like magic spells.  
 > Your magic won't work if you say the wrong word. It won't work if you say it at the wrong place or time.  
 
-At this step, we need to combine the chat template that we found in the model card (or in the tokenizer.config.json) with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example).
+At this step, we need to combine the chat template that we found in the model card (or in the tokenizer_config.json) with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example).
 
 #### Model specific syntax:
 
