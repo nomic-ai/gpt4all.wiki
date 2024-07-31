@@ -137,3 +137,4 @@ The rest of these are special settings that need more training and experience to
 More Advanced Topics:
   - The model is now configured but still doesn't work.
   - Explain how the tokens work in the templates.
+  - Explain Jinja templates and how to decode them for use in Gpt4All.
