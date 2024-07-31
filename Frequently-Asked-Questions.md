@@ -1,5 +1,3 @@
-# FAQ
-
 <details>
 <summary>Where are the default directories for models and settings?</summary>  
 
