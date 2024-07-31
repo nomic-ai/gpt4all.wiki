@@ -1,5 +1,6 @@
 <details>
 <summary>Where are the default directories for models and settings?</summary>  
+<a id="default-directories"></a>  
 
   #### Windows
   * Settings directory: ```C:\Users\%USERNAME%\AppData\Roaming\nomic.ai```
@@ -7,7 +8,7 @@
   #### Mac
   * Settings directory: ```/Users/{username}/.config/gpt4all.io```
   * Models directory: ```/Users/{username}/Library/Application Support/nomic.ai/GPT4All```
-  #### Linux
+  ### Linux
   * Settings directory: ```/home/{username}/.config/nomic.ai```
   * Models directory: ```/home/{username}/.local/share/nomic.ai/GPT4All```
 </details>
