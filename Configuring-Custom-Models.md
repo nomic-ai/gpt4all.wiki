@@ -3,6 +3,10 @@
 > We will now walk through configuration of a Downloaded model, this is required for it to (possibly) work.  
 > Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
 
+Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
+- We will refer to a "Download" as being any model that you found using the "Add Models" feature. 
+- A "Sideload" is any model you get somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
+
 ## 1. Finding the model
 In this example, we use the "Search" feature of GPT4All.  
 ![Screenshot 2024-07-28 130430](https://github.com/user-attachments/assets/0f0444fc-2f14-41df-acb0-6790d42b6931)  
