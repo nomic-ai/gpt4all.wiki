@@ -204,7 +204,7 @@ interpreter in the folder `gpt4all-cli/bin/` (_Unix-like_) or `gpt4all-cli/Scrip
 That also makes it easy to set an alias e.g. in [Bash][bash-aliases] or [PowerShell][posh-aliases]:
 - **Bash:**
   ```bash
-  alias gpt4all="'/full/path/to/gpt4all-cli/bin/python' '/full/path/to/app.py' repl"`
+  alias gpt4all="'/full/path/to/gpt4all-cli/bin/python' '/full/path/to/app.py' repl"
   ```
 - **PowerShell:**
   ```posh
