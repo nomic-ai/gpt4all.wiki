@@ -9,6 +9,11 @@ Whether you "Sideload" or "Download" a custom model you must configure it to wor
 
 ## 1. Finding the model
 In this example, we use the "Search" feature of GPT4All.  
+![image](https://github.com/user-attachments/assets/f1e4c526-cb72-4ccb-b309-771df73280a6)  
+Typing the name of a custom model will search HuggingFace and return results.
+- A custom model is one that is not provided in the default models list by GPT4All.  
+- Any time you use the "search" feature you will get a list of custom models.
+
 ![Screenshot 2024-07-28 130430](https://github.com/user-attachments/assets/0f0444fc-2f14-41df-acb0-6790d42b6931)  
 
 ## 2. Finding the remote repository where the model is hosted
