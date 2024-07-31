@@ -186,6 +186,10 @@ To get help and information on all the available commands and options on the com
 ```shell
 python app.py --help
 ```
+Additionally, a description for the _REPL_ options can be displayed with:
+```shell
+python app.py repl --help
+```
 And while inside the running _REPL_, write `/help`.
 
 Finally, if on _Windows_ you see a box instead of an arrow `⇢` as the prompt character, you should
