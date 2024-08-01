@@ -472,6 +472,6 @@ Finally lets look at the config.json file. When a model is loaded this is what i
   "vocab_size": 64000
 }
 ```
-Well here are all the things the model believes to be true. We can see it is also wrong. The model believes ``"eos_token_id": 2,``` will stop the generation, but it was trained to use ``"eos_token_id": 7,`` which the chat template is telling us to use. It is also found in the special_tokens_map.json so it will be protected for this purpose.  
+Well here are all the things the model believes to be true. We can see it is also wrong. The model believes ``"eos_token_id": 2,`` will stop the generation, but it was trained to use ``"eos_token_id": 7,`` which the chat template is telling us to use. It is also found in the special_tokens_map.json so it will be protected for this purpose.  
 
 Now you know why your model won't work, hopefully you [didn't download it yet!](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models#dont-download-it-yet)
