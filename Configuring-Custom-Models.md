@@ -225,8 +225,8 @@ A Chat Template:
 %2
 ```
 
-Tune in next time for the conclusion. (Why didn't it work? It looks like it's all good!)  
-Hint: You probably did it right and the model is not built properly.
+Why didn't it work? It looks like it's all good!  
+Hint: You probably did it right and the model is not built properly. You can find out by following the next segment below.
 
 ## Configuration files Explained
 
