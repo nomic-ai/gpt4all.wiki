@@ -141,9 +141,9 @@ Read on for more advanced topics such as:
 - Jinja2  
   - Explain Jinja2 templates and how to decode them for use in Gpt4All.  
   - Explain how the tokens work in the templates.  
-- config.Json  
+- Configuration Files Explained  
   - Explain why the model is now configured but still doesn't work.  
-  - Explain the config.Json files.
+  - Explain the .Json files used to make the gguf.
 
 ## Jinja2 Explained
 
