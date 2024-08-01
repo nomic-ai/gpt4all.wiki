@@ -334,6 +334,7 @@ Open up the next important file special_tokens_map.json. This file is special be
     - Typically placed at the very end of an input sequence.  
     - Signals to the model that the sequence has ended.  
     - Crucial for tasks where the model needs to know when to stop generating output.    
+
 Lets take a look at this special_tokens_map.json  
 ```
 {
