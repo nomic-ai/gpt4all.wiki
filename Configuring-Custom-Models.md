@@ -238,10 +238,80 @@ Sometimes the model is just bad. (maybe an experiment)
 
 You will be lucky if they include the source files, used for this exact gguf. (This person did not.)
 ![image](https://github.com/user-attachments/assets/f78acc38-864c-47df-9b43-d35db73dc1d8)  
-The model used in the example above only links you to the source, of their source. This means you can't tell what they did to it when they made the gguf using that source. After the gguf was made someone may have changed anything on either side, microsoft or quantfactory.  
-In the following example I will use a model with a known source. This source will have an error, and they can fix it, or you can. (Expert: Make your own gguf by converting and quantizing the source.)  
+The model used in the example above only links you to the source, of their source. This means you can't tell what they did to it when they made the gguf using that source. After the gguf was made someone may have changed anything on either side, Microsoft or QuantFactory.  
+  
+In the following example I will use a model with a known source. This source will have an error, and they can fix it, or you can, like we did. (Expert: Make your own gguf by converting and quantizing the source.)  
+  
 The following relevant files were used in the making of the gguf.  
 - config.json (Look for "eos_token_id")  
-- tokenizer_config.json (Look for "eos_token")  
+- tokenizer_config.json (Look for "eos_token" and "chat_template")  
 - generation_config.json (Look for "eos_token_id")  
 - tokenizer.json (Make sure those, match this.)  
+
+We will begin in this tokenizer_config.json  
+```
+"add_bos_token": false,
+"add_eos_token": false,
+"add_prefix_space": true,
+"added_tokens_decoder": {
+"0": {
+"content": "<unk>",
+"lstrip": false,
+"normalized": false,
+"rstrip": false,
+"single_word": false,
+"special": true
+},
+"1": {
+"content": "<\|startoftext\|>",
+"lstrip": false,
+"normalized": false,
+"rstrip": false,
+"single_word": false,
+"special": true
+},
+"2": {
+"content": "<\|endoftext\|>",
+"lstrip": false,
+"normalized": false,
+"rstrip": false,
+"single_word": false,
+"special": true
+},
+"7": {
+"content": "<\|im_end\|>",
+"lstrip": false,
+"normalized": false,
+"rstrip": false,
+"single_word": false,
+"special": true
+}
+},
+"bos_token": "<\|startoftext\|>",
+"chat_template": "{% if messages[0]['role'] == 'system' %}{% set system_message = messages[0]['content'] %}{% endif %}{% if system_message is defined %}{{ system_message }}{% endif %}{% for message in messages %}{% set content = message['content'] %}{% if message['role'] == 'user' %}{{ '<\|im_start\|>user\\n' + content + '<\|im_end\|>\\n<\|im_start\|>assistant\\n' }}{% elif message['role'] == 'assistant' %}{{ content + '<\|im_end\|>' + '\\n' }}{% endif %}{% endfor %}",
+"clean_up_tokenization_spaces": false,
+"eos_token": "<\|im_end\|>",
+"legacy": true,
+"model_max_length": 16384,
+"pad_token": "<unk>",
+"padding_side": "right",
+"sp_model_kwargs": {},
+"spaces_between_special_tokens": false,
+"split_special_tokens": false,
+"tokenizer_class": "LlamaTokenizer",
+"unk_token": "<unk>",
+"use_default_system_prompt": false
+}
+```
+Here we want to make sure that the "chat_template" exists. (It exists, good.)  
+```
+"chat_template": "{% if messages[0]['role'] == 'system' %}{% set system_message = messages[0]['content'] %}{% endif %}{% if system_message is defined %}{{ system_message }}{% endif %}{% for message in messages %}{% set content = message['content'] %}{% if message['role'] == 'user' %}{{ '<\|im_start\|>user\\n' + content + '<\|im_end\|>\\n<\|im_start\|>assistant\\n' }}{% elif message['role'] == 'assistant' %}{{ content + '<\|im_end\|>' + '\\n' }}{% endif %}{% endfor %}",
+```
+There is a BOS token and an EOS token. (They exist, excellent!)  
+``"bos_token": "<\|startoftext\|>",``  
+``"eos_token": "<\|im_end\|>",``  
+You can also see what the id numbers to expect are, very nice.  
+```
+"7": {
+"content": "<\|im_end\|>",
+```
