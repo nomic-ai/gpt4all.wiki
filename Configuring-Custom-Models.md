@@ -230,9 +230,10 @@ Hint: You probably did it right and the model is not built properly.
 
 ## config.json Explained
 
-So, the model you got from some stranger on the internet didn't work like you expected it to?
-They probably didn't test it. They probably don't know it won't work for everyone else.
-Some problems are caused by the settings provided in the config files used to make the gguf.
+So, the model you got from some stranger on the internet didn't work like you expected it to?  
+They probably didn't test it. They probably don't know it won't work for everyone else.  
+Some problems are caused by the settings provided in the config files used to make the gguf.  
+Perhaps llama.cpp doesn't support that model and GPT4All can't use it.  
 Sometimes the model is just bad. (maybe an experiment)  
 
 You will be lucky if they include the source files, used for this exact gguf. (This person did not.)
