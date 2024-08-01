@@ -144,6 +144,7 @@ Read on for more advanced topics such as:
 - Configuration Files Explained  
   - Explain why the model is now configured but still doesn't work.  
   - Explain the .Json files used to make the gguf.
+  - Explain how the tokens work.
 
 ## Jinja2 Explained
 
@@ -318,7 +319,7 @@ You can also see what the id numbers to expect are, very nice.
 ```
 Hopefully all of those tokens match in this file and in the other files as well. (let's see)  
 
-Open up the next important file special_tokens_map.json. This file is special because when the model is built the tokens in this file will treat these tokens differently from regular vocabulary tokens. For example:
+Open up the next important file special_tokens_map.json. This file is special because when the model is built, the tokens in this file will treat these tokens differently from regular vocabulary tokens. For example:
 
 - They may be exempt from subword tokenization, they can never be broken!  
   - For example, the word "unhappiness" might be tokenized into "un", "happy", and "ness".  
@@ -334,4 +335,12 @@ Open up the next important file special_tokens_map.json. This file is special be
     - Signals to the model that the sequence has ended.  
     - Crucial for tasks where the model needs to know when to stop generating output.    
 
+As you can imagine, if we are missing any special tokens here that were in the tokenizer_config.json, you can end up with gibberish as the output. It just might break those tokens up and never know it was supposed to stop or start or whatever else may be important to the training of that model.  
 
+We should know this all matches the tokenizer.json file. This includes all the tokens the model will use and the "mapping" of them. For instance we know the tokenizer_config.json believes a few things.  
+```
+"7": {
+"content": "<\|im_end\|>",
+```  
+The id number of the token is 7, and the token itself is ``<\|im_end\|>``.  
+This must be true to work, everything in these files has to match, you need to cross-check each file for errors.  
