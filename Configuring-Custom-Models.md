@@ -8,6 +8,7 @@ Whether you "Sideload" or "Download" a custom model you must configure it to wor
 - A "Sideload" is any model you get somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
 
 ## 1. Finding the model
+#### Don't download it yet!
 In this example, we use the "Search" feature of GPT4All.  
 ![image](https://github.com/user-attachments/assets/f1e4c526-cb72-4ccb-b309-771df73280a6)  
 Typing the name of a custom model will search HuggingFace and return results.
@@ -469,5 +470,8 @@ Finally lets look at the config.json file. When a model is loaded this is what i
   "transformers_version": "4.40.0",
   "use_cache": false,
   "vocab_size": 64000
-}```
-Well here are all the things the model believes to be true. We can see it is also wrong.
+}
+```
+Well here are all the things the model believes to be true. We can see it is also wrong. The model believes ``"eos_token_id": 2,``` will stop the generation, but it was trained to use ``"eos_token_id": 7,`` which the chat template is telling us to use. It is also found in the special_tokens_map.json so it will be protected for this purpose.  
+
+Now you know why your model won't work, hopefully you didn't download it yet!
