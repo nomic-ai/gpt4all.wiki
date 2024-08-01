@@ -316,3 +316,22 @@ You can also see what the id numbers to expect are, very nice.
 "7": {
 "content": "<\|im_end\|>",
 ```
+Hopefully all of those tokens match in this file and in the other files as well. (let's see)  
+
+Open up the next important file special_tokens_map.json. This file is special because when the model is built the tokens in this file will treat these tokens differently from regular vocabulary tokens. For example:
+
+- They may be exempt from subword tokenization, they can never be broken!  
+  - For example, the word "unhappiness" might be tokenized into "un", "happy", and "ness".  
+  - However, special tokens like [EOS], [BOS], are typically treated as single, indivisible units.  
+- They have specific positions in input sequences, like the bos and eos, the model also learned a special meaning for them.  
+  - BOS (Beginning of Sequence) token:  
+    - Often represented as "[BOS]" or "<s>"  
+    - Typically placed at the very start of an input sequence.  
+    - Signals to the model that a new sequence is beginning.  
+  - EOS (End of Sequence) token:   
+    - Often represented as "[EOS]" or "</s>"  
+    - Typically placed at the very end of an input sequence.  
+    - Signals to the model that the sequence has ended.  
+    - Crucial for tasks where the model needs to know when to stop generating output.    
+
+
