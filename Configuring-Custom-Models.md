@@ -47,7 +47,7 @@ This could be a good helpful template. Hopefully this works. Keep in mind:
 ### (Optional) Finding the configuration - In the configuration files
 
 Apart from the model card, there are three files that could hold relevant information for running the model.  
-For more information see [Advanced Topics: config.json Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#configjson-explained)  
+For more information see [Advanced Topics: Configuration files Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#configuration-files-explained)  
 - config.json
 - tokenizer_config.json
 - generation_config.json
@@ -228,7 +228,7 @@ A Chat Template:
 Tune in next time for the conclusion. (Why didn't it work? It looks like it's all good!)  
 Hint: You probably did it right and the model is not built properly.
 
-## config.json Explained
+## Configuration files Explained
 
 So, the model you got from some stranger on the internet didn't work like you expected it to?  
 They probably didn't test it. They probably don't know it won't work for everyone else.  
@@ -246,6 +246,7 @@ The following relevant files were used in the making of the gguf.
 - config.json (Look for "eos_token_id")  
 - tokenizer_config.json (Look for "eos_token" and "chat_template")  
 - generation_config.json (Look for "eos_token_id")  
+- special_tokens_map.json (Look for "eos_token" and "bos_token")
 - tokenizer.json (Make sure those, match this.)  
 
 We will begin in this tokenizer_config.json  
