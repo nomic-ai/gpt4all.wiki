@@ -337,7 +337,7 @@ Open up the next important file special_tokens_map.json. This file is special be
 
 As you can imagine, if we are missing any special tokens here that were in the tokenizer_config.json, you can end up with gibberish as the output. It just might break those tokens up and never know it was supposed to stop or start or whatever else may be important to the training of that model.  
 
-We should know this all matches the tokenizer.json file. This includes all the tokens the model will use and the "mapping" of them. For instance we know the tokenizer_config.json believes a few things.  
+Next let's look at the tokenizer.json file. We should know this all matches the other files, this includes all the tokens the model will use and the "mapping" of them. For instance, we know the tokenizer_config.json believes a few things.  
 ```
 "7": {
 "content": "<\|im_end\|>",
