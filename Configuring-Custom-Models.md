@@ -334,13 +334,139 @@ Open up the next important file special_tokens_map.json. This file is special be
     - Typically placed at the very end of an input sequence.  
     - Signals to the model that the sequence has ended.  
     - Crucial for tasks where the model needs to know when to stop generating output.    
-
+Lets take a look at this special_tokens_map.json  
+```
+{
+  "bos_token": {
+    "content": "<|startoftext|>",
+    "lstrip": false,
+    "normalized": false,
+    "rstrip": false,
+    "single_word": false
+  },
+  "eos_token": {
+    "content": "<|im_end|>",
+    "lstrip": false,
+    "normalized": false,
+    "rstrip": false,
+    "single_word": false
+  },
+  "pad_token": {
+    "content": "<unk>",
+    "lstrip": false,
+    "normalized": false,
+    "rstrip": false,
+    "single_word": false
+  },
+  "unk_token": {
+    "content": "<unk>",
+    "lstrip": false,
+    "normalized": false,
+    "rstrip": false,
+    "single_word": false
+  }
+}
+```
 As you can imagine, if we are missing any special tokens here that were in the tokenizer_config.json, you can end up with gibberish as the output. It just might break those tokens up and never know it was supposed to stop or start or whatever else may be important to the training of that model.  
 
-Next let's look at the tokenizer.json file. We should know this all matches the other files, this includes all the tokens the model will use and the "mapping" of them. For instance, we know the tokenizer_config.json believes a few things.  
+Next let's look at the tokenizer.json file. This file includes all the "vocabulary" of the model. We should know this all matches the other files; this includes all the tokens the model will use and the "mapping" of them. For instance, we know the tokenizer_config.json believes a few things.  
 ```
 "7": {
 "content": "<\|im_end\|>",
 ```  
+It must match the tokenizer.json to work. In this case take a close look at the first seven of the 64000 tokens.
+```
+"added_tokens": [
+    {
+      "id": 0,
+      "content": "<unk>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 1,
+      "content": "<|startoftext|>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 2,
+      "content": "<|endoftext|>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 6,
+      "content": "<|im_start|>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },
+    {
+      "id": 7,
+      "content": "<|im_end|>",
+      "single_word": false,
+      "lstrip": false,
+      "rstrip": false,
+      "normalized": false,
+      "special": true
+    },..................................
+      "陨": 63999
+    },
+```
 The id number of the token is 7, and the token itself is ``<\|im_end\|>``.  
-This must be true to work, everything in these files has to match, you need to cross-check each file for errors.  
+This must be true to work, everything in the files must match, you need to cross-check each file for errors.  
+
+Now we will see the generation_config.json. 
+```
+{
+  "_from_model_config": true,
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "transformers_version": "4.40.0"
+}
+```
+If something is set here it is enforced during generation. You may have missed it if you weren't paying attention. This doesn't match our other files!  
+The other files tell the model to use ``"eos_token": "<\|im_end\|>",``  this one is watching for ``"eos_token_id": 2,`` and we all know that this model is using ``"id": 2`` which is ``"content": "<|endoftext|>",`` Which isn't going to work. The gguf model you downloaded will have an endless generation loop, unless this is corrected.  
+
+Finally lets look at the config.json file. When a model is loaded this is what it will know about itself.
+```
+{
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "initializer_range": 0.02,
+  "intermediate_size": 11008,
+  "max_position_embeddings": 16384,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 48,
+  "num_key_value_heads": 4,
+  "pretraining_tp": 1,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 5000000,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.40.0",
+  "use_cache": false,
+  "vocab_size": 64000
+}```
+Well here are all the things the model believes to be true. We can see it is also wrong.
