@@ -36,5 +36,6 @@ Find the right number of [GPU layers in the model settings](https://github.com/n
 Make sure the model has GPU support.  
  - Vulkan supports f16, Q4_0, Q4_1 models with GPU. (some models won't have any GPU support)
  - Cuda supports all gguf formats. (some models won't have any GPU support)  
+
 Ensure you are using the GPU if you have one. See "Settings > Application : Device" Make sure it is set to use either Vulkan or Cuda.
 </details>
