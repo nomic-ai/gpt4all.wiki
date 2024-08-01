@@ -28,3 +28,12 @@ Experience how settings like Temperature, Top K, Top P, Min P change model behav
 
 
 </details>
+<details>
+<summary>It is running slow, what can I do about that?</summary>  
+<a id="slow"></a>  
+  
+Find the right number of [GPU layers in the model settings](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models#gpu-layers). If you have a small amount of GPU memory you will want to start low and move up until the model wont load. Then use the last known good setting. 
+Make sure the model has GPU support.  
+ - Vulkan supports f16, Q4_0, Q4_1 models with GPU. (some models won't have any GPU support)
+ - Cuda supports all gguf formats. (some models won't have any GPU support)
+</details>
