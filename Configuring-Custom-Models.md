@@ -249,7 +249,7 @@ The following relevant files were used in the making of the gguf.
 - special_tokens_map.json (Look for "eos_token" and "bos_token")
 - tokenizer.json (Make sure those, match this.)  
 
-We will begin in this tokenizer_config.json  
+We will begin in this tokenizer_config.json it defines how the model's tokenizer should process input text.  
 ```
 "add_bos_token": false,
 "add_eos_token": false,
