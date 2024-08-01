@@ -47,7 +47,7 @@ This could be a good helpful template. Hopefully this works. Keep in mind:
 ### (Optional) Finding the configuration - In the configuration files
 
 Apart from the model card, there are three files that could hold relevant information for running the model.  
-For more information see [Advanced Topics: Configuration files Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#configuration-files-explained)  
+For more information see [Advanced Topics: Configuration files Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/#configuration-files-explained)  
 - config.json
 - tokenizer_config.json
 - generation_config.json
