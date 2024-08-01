@@ -38,22 +38,23 @@ So next, let's find that template... Hopefully the model authors were kind and i
 ![image](https://github.com/user-attachments/assets/3d67eac1-77df-48cb-a41d-2bc76e5330d2)  
 This could be a good helpful template. Hopefully this works. Keep in mind:
  - The model authors may not have tested their own model
- - The model authors may not have not bothered to change their models configuration files from finetuning to inferencing workflows.
+ - The model authors may not have bothered to change the model configuration files from finetuning to inferencing workflows.
  - Even if they show you a template it may be wrong.
  - Each model has its own tokens and its own syntax. 
-    - The models are trained for these and one must use them to work.
+    - The models are trained using these tokens, which is why you must use them for the model to work.
     - The model uploader may not understand this either and can fail to provide a good model or a mismatching template.
 
 ### (Optional) Finding the configuration - In the configuration files
 
-Apart from the model card, there are three files that could hold relevant information for running the model.
+Apart from the model card, there are three files that could hold relevant information for running the model.  
+For more information see [Advanced Topics: config.json Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#configjson-explained)  
 - config.json
 - tokenizer_config.json
 - generation_config.json
 
 Check config.json to find the capabilities (such as the maximum context length) of the model.
-Check generation.config.json to find out about the original chat template. Especially useful, if the model author failed to provide a template.
-Check all three files, if you want to quantize the model and you do need to cross-check, if the model uses the proper beginning of string (bos) and end of string (eos) tokens.
+Check generation_config.json to find out about the original chat template. Especially useful, if the model author failed to provide a template. Is it missing from the model training, or just the model card?
+Check all three files, you need to cross-check, if the model uses the proper beginning of string (bos) and end of string (eos) tokens.
 ![image](https://github.com/user-attachments/assets/9f72a714-3d68-4851-8334-f81aabac01f8)
 
 
@@ -64,7 +65,7 @@ Check all three files, if you want to quantize the model and you do need to cros
 > You can imagine them to be like magic spells.  
 > Your magic won't work if you say the wrong word. It won't work if you say it at the wrong place or time.  
 
-At this step, we need to combine the chat template that we found in the model card (or in the tokenizer_config.json) with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example).
+At this step, we need to combine the chat template that we found in the model card with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example). If you looked into the tokenizer_config.json, see [Advanced Topics: Jinja2 Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#jinja2-explained)
 
 #### Model specific syntax:
 
@@ -74,7 +75,7 @@ Special tokens like `<|user|>` will say the user is about to talk. `<|end|>` wil
 - We use `%1` as placeholder for the content of the users prompt.
 - We use `%2` as placholder for the content of the models response.
   
-That example prompt that should (in theory) be compatible with GPT4All will look like this for you...
+That example prompt should (in theory) be compatible with GPT4All, it will look like this for you...
 ##### System Prompt:
 ```
 <|system|>
@@ -88,14 +89,15 @@ You are a helpful AI assistant.<|end|>
 %2<|end|>
 ```
 
-You can see how the template will inject the stuff you type where the %1 goes.
-You can stuff something fun in there if you want to... (Now the chat knows my name!)
+You can see how the template will inject the messages you type where the %1 goes.
+You can add something fun in there if you want to... Now the chat knows my name!  
 ```
 <|user|>
 3Simplex:%1<|end|>
 <|assistant|>
 %2<|end|>
-```   
+```  
+This works because we are using this template when we send the information to the LLM, anything inside those tags will be sent.  
   
 The system prompt will define the behavior of the model when you chat. You can say "Talk like a pirate, and be sure to keep your bird quite!"  
 The prompt template will tell the model what is happening and when.  
@@ -136,37 +138,40 @@ The rest of these are special settings that need more training and experience to
 # Advanced Topics  
 
 Read on for more advanced topics such as:  
-  - Explain Jinja templates and how to decode them for use in Gpt4All.  
+- Jinja2  
+  - Explain Jinja2 templates and how to decode them for use in Gpt4All.  
   - Explain how the tokens work in the templates.  
-  - The model is now configured but still doesn't work.  
+- config.Json  
+  - Explain why the model is now configured but still doesn't work.  
+  - Explain the config.Json files.
 
-## Jinja
+## Jinja2 Explained
 
-I see you are looking at a Jinja template.  
-Breaking down a Jinja template is fairly straight forward if you can follow a few rules.   
+I see you are looking at a Jinja2 template.  
+Breaking down a Jinja2 template is fairly straight forward if you can follow a few rules.   
 
-You must keep the tokens as written in the jinja and strip out all of the other syntax etc.
-Also try to watch for mistakes here. Sometimes they fail to input a functional jinja template.
-The Jinja must have the following tokens:
+You must keep the tokens as written in the Jinja2 and strip out all of the other syntax etc.
+Also try to watch for mistakes here. Sometimes they fail to input a functional Jinja2 template.
+The Jinja2 must have the following tokens:
  - role beginning identifier tag
  - role ending identifier tag
  - roles  
  
  Sometimes they are combined into one like this <|user|> which indicates both a role and a beginning tag.
 
- Let's start at the beginning of this Jinja.  
+ Let's start at the beginning of this Jinja2.  
  ```
 > {% set loop_messages = messages %}
 > {% for message in loop_messages %}
 >     {% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}
 ```
 
-Most of this has to be removed because it's irrelevant to the LLM unless we get a Jinja parser from some nice contributor.  
+Most of this has to be removed because it's irrelevant to the LLM unless we get a Jinja2 parser from some nice contributor.  
 We keep this ``<|start_header_id|>`` as it states it is the starting header for the role.  
 We translate this ``+ message['role'] +`` into the role to be used for the template.  
 
 You will have to figure out what the role names used by this model are, but these are the common ones.  
-Sometimes the roles will be shown in the Jinja sometimes it won't.
+Sometimes the roles will be shown in the Jinja2 sometimes it won't.
  - system (if model supports a system prompt)  
    - look for something like "if role system"
  - user or human (sometimes)  
@@ -179,7 +184,7 @@ Now we will translate ``message['content']`` into the variable used by GPT4All.
 - ``%2`` for assistant replies  
 We keep this ``<|eot_id|>`` which indicates the end of whatever the role was doing.  
 
-Now we have our "content" from this jinja block. ``{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}`` and we removed all the extra stuff.
+Now we have our "content" from this Jinja2 block. ``{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}`` and we removed all the extra stuff.
 
  From what I can tell GPT4all sends the BOS automatically and waits for the LLM to send the EOS in return.  
  - BOS will tell the LLM where it begins generating a new message from. You can skip the BOS token.  
@@ -222,3 +227,20 @@ A Chat Template:
 
 Tune in next time for the conclusion. (Why didn't it work? It looks like it's all good!)  
 Hint: You probably did it right and the model is not built properly.
+
+## config.json Explained
+
+So, the model you got from some stranger on the internet didn't work like you expected it to?
+They probably didn't test it. They probably don't know it won't work for everyone else.
+Some problems are caused by the settings provided in the config files used to make the gguf.
+Sometimes the model is just bad. (maybe an experiment)  
+
+You will be lucky if they include the source files, used for this exact gguf. (This person did not.)
+![image](https://github.com/user-attachments/assets/f78acc38-864c-47df-9b43-d35db73dc1d8)  
+The model used in the example above only links you to the source, of their source. This means you can't tell what they did to it when they made the gguf using that source. After the gguf was made someone may have changed anything on either side, microsoft or quantfactory.  
+In the following example I will use a model with a known source. This source will have an error, and they can fix it, or you can. (Expert: Make your own gguf by converting and quantizing the source.)  
+The following relevant files were used in the making of the gguf.  
+- config.json (Look for "eos_token_id")  
+- tokenizer_config.json (Look for "eos_token")  
+- generation_config.json (Look for "eos_token_id")  
+- tokenizer.json (Make sure those, match this.)  
