@@ -47,6 +47,7 @@ You can activate LocalDocs from within the GUI. Follow these steps:
 
 ## Examples
 ### Using the OpenAI Python Client Library
+For this example, use an old-style library, preferably in a virtual environment. That is, create a virtual environment and install it with `pip install "openai ~= 0.28"`.
 
 ```python
 import openai
