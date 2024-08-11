@@ -18,8 +18,14 @@ the rest of the LocalDocs machinery is solely part of the chat application.
 
 Where it matters, namely generating LLM responses, they are based on the same backend code; an adapted version of [llama.cpp](https://github.com/ggerganov/llama.cpp).
 This also means that the bindings interface with native code libraries, they are not purely written in Python. These libraries are included
-in the PyPI distribution and have some system requirements. In addition to that, you need to have [Python 3.8 or higher](https://www.python.org/downloads/) installed. You can get them from [PyPI](https://pypi.org/project/gpt4all/) with something like
-`pip3 install --user gpt4all`.
+in the PyPI distribution and have some system requirements. In addition to that, you need to have [Python 3.8 or higher](https://www.python.org/downloads/) installed.
+
+You can get them from [PyPI](https://pypi.org/project/gpt4all/) with something like `pip3 install --user gpt4all`, but the recommendation is
+to use some kind of [virtual environment](https://docs.python.org/3/glossary.html#term-virtual-environment).
+
+> [!TIP]
+> If you have an Nvidia graphics card but don't have the [CUDA](https://en.wikipedia.org/wiki/CUDA) libraries already on your system,
+> consider specifying it as `gpt4all[cuda]` instead. This way, it'll use PyPI CUDA packages as dependency.
 
 The main interaction points are the class `gpt4all.GPT4All`, its `generate()` method and the `chat_session()` context manager.
 
