@@ -6,6 +6,10 @@ Make sure you use CUDA here if you can (default is CPU, slower 😦)
 ![Screenshot 2024-07-28 075458](https://github.com/user-attachments/assets/05d484c1-d06b-4fc5-8dd5-6924dd17692c)  
   
 Advanced: I like having many snippets. I set them individually lower in size. (Be careful here)  
+ - With more characters per snippet you will give the LLM more relevant information with each snippet. (This line has 134 characters.)  
+ - With more snippets you will be capable of retrieving more areas with relevant information. (This line is part of one snippet.)  
+ - These three explanations contain 398 characters total and would be split into two snippets. (With the settings shown below.)
+  
 ![Screenshot 2024-07-28 075505](https://github.com/user-attachments/assets/5eab9a7a-1385-4611-9c37-733b7bc12b75)  
   
 This is what happens when your model is not configured to handle your LocalDocs settings.  
