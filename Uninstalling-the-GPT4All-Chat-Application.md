@@ -1,0 +1,71 @@
+> [!WARNING]
+> **This is a work in progress.**
+
+Both installing and removing of the [GPT4All Chat application](https://docs.gpt4all.io/gpt4all_desktop/quickstart.html)
+are handled through the [Qt Installer Framework](https://doc.qt.io/qtinstallerframework/ifw-overview.html). But before
+you start, take a moment to think about what you want to keep, if anything.
+
+
+## File System Locations
+While the application files are basically all located in the installation folder, additional files and folders have
+been created and used while it was running. Their location is platform and configuration dependent. See the
+[FAQ entry *"Where are the default directories for models and settings?"*](Frequently-Asked-Questions)
+
+However, the most important folder is what you've set as [Download Path][download-path]. It typically contains:
+* The models that have been downloaded (`*.gguf`)
+* Chat files from your chat history (`*.chat`)
+* The LocalDocs database(s) (`localdocs_v*.db`)
+* Maybe some other files from older versions of the chat application
+
+[download-path]: https://docs.gpt4all.io/gpt4all_desktop/settings.html#application-settings
+
+
+## Uninstalling
+<details><summary><b>Windows</b></summary>
+
+1. There are two approaches:
+   - Open your system's Settings > Apps > search/filter for GPT4All > Uninstall > Uninstall
+   - Alternatively, locate the `maintenancetool.exe` in your installation folder and run it.
+
+2. Follow through the steps of the wizard. This should remove all installed application files.
+
+3. You may have to remove the desktop icon, as well.
+
+4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
+   locations mentioned above for a complete wipe.
+
+</details>
+
+
+<details><summary><b>macOS</b></summary>
+
+1. Locate the maintenancetool executable in your installation folder and run it.
+
+2. Follow through the steps of the wizard. This should remove all installed application files.
+
+3. You may have to remove the desktop icon, as well.
+
+4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
+   locations mentioned above for a complete wipe.
+
+</details>
+
+
+<details><summary><b>Linux</b></summary>
+
+1. Locate the `maintenancetool` executable in your installation folder and run it.
+
+2. Follow through the steps of the wizard. This should remove all installed application files.
+
+3. You may have to remove the desktop icon, as well.
+
+4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
+   locations mentioned above for a complete wipe.
+
+</details>
+<br>
+
+> [!IMPORTANT]
+> The instructions above are meant for the officially provided installer. If you're using an alternative package,
+> such as the community maintained Linux Flatpak or the Arch Linux AUR build, you probably have to adapt the steps
+> to your specific circumstances.
