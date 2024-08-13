@@ -35,7 +35,9 @@ However, the most important folder is what you've set as [Download Path][downloa
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
    locations mentioned above for a complete wipe.  
     - The default folder for gpt4all settings is at ``C:\Users\%USERNAME%\AppData\Roaming\nomic.ai`` only delete this for a complete uninstall.  
+      - Deleting this folder will wipe all customized settings for all models.  
     - The default folder for gpt4all app and models is at ``C:\Users\%USERNAME%\AppData\Local\nomic.ai\GPT4All`` only delete this for a complete uninstall.  
+      - Deleting this folder will wipe all models, history for all chats, and all embeddings for LocalDocs.  
 
 
 </details>
@@ -52,7 +54,9 @@ However, the most important folder is what you've set as [Download Path][downloa
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
    locations mentioned above for a complete wipe.  
     - The default folder for gpt4all settings is at ``/Users/{username}/.config/gpt4all.io`` only delete this for a complete uninstall.  
+      - Deleting this folder will wipe all customized settings for all models.  
     - The default folder for gpt4all app and models is at ``/Users/{username}/Library/Application Support/nomic.ai/GPT4All`` only delete this for a complete uninstall.  
+      - Deleting this folder will wipe all models, history for all chats, and all embeddings for LocalDocs.  
 
 </details>
 
@@ -68,7 +72,9 @@ However, the most important folder is what you've set as [Download Path][downloa
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
    locations mentioned above for a complete wipe.  
     - The default folder for gpt4all settings is at ``/home/{username}/.config/nomic.ai`` only delete this for a complete uninstall.  
+      - Deleting this folder will wipe all customized settings for all models.  
     - The default folder for gpt4all app and models is at ``/home/{username}/.local/share/nomic.ai/GPT4All`` only delete this for a complete uninstall.  
+      - Deleting this folder will wipe all models, history for all chats, and all embeddings for LocalDocs.  
 
 </details>
 <br>
