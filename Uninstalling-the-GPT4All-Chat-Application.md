@@ -26,13 +26,17 @@ However, the most important folder is what you've set as [Download Path][downloa
 1. There are two approaches:
    - Open your system's Settings > Apps > search/filter for GPT4All > Uninstall > Uninstall
    - Alternatively, locate the `maintenancetool.exe` in your installation folder and run it.
+     - The default install location is here ``C:\Users\%USERNAME%\gpt4all\maintenancetool.exe``.
 
 2. Follow through the steps of the wizard. This should remove all installed application files.
 
 3. You may have to remove the desktop icon, as well.
 
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
-   locations mentioned above for a complete wipe.
+   locations mentioned above for a complete wipe.  
+    - The default folder for gpt4all settings is at ``C:\Users\%USERNAME%\AppData\Roaming\nomic.ai`` delete this for a complete uninstall.  
+    - The default folder for gpt4all app and models is at ``C:\Users\%USERNAME%\AppData\Local\nomic.ai\GPT4All``.
+
 
 </details>
 
@@ -46,7 +50,9 @@ However, the most important folder is what you've set as [Download Path][downloa
 3. You may have to remove the desktop icon, as well.
 
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
-   locations mentioned above for a complete wipe.
+   locations mentioned above for a complete wipe.  
+    - The default folder for gpt4all settings is at ``/Users/{username}/.config/gpt4all.io``
+    - The default folder for gpt4all app and models is at ``/Users/{username}/Library/Application Support/nomic.ai/GPT4All``
 
 </details>
 
@@ -60,7 +66,9 @@ However, the most important folder is what you've set as [Download Path][downloa
 3. You may have to remove the desktop icon, as well.
 
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
-   locations mentioned above for a complete wipe.
+   locations mentioned above for a complete wipe.  
+    - The default folder for gpt4all settings is at ``/home/{username}/.config/nomic.ai``
+    - The default folder for gpt4all app and models is at ``/home/{username}/.local/share/nomic.ai/GPT4All``
 
 </details>
 <br>
