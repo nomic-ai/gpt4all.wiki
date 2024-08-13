@@ -8,6 +8,13 @@ Sometimes things don't go as planned, and that's where we're here to help you tr
     - Shift + Right click the icon in the taskbar and choose Maximize.  
     - In the Task Manager find the running application and right click it, then choose one "Switch to, Bring to front, Maximize".  
 </details>
+<details>
+<summary>It is crashing when I load a model in the chat window!</summary>  
+
+- Ensure you have not exceeded the available memory for your device.  
+  - If you are using a GPU then lower the GPU Layers until the model works.   
+  - If you have changed the context length it may be too large.  
+</details>
 
 <details>
 <summary>Error Loading Models</summary>  
