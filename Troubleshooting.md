@@ -14,6 +14,7 @@ Sometimes things don't go as planned, and that's where we're here to help you tr
 - Ensure you have not exceeded the available memory for your device.  
   - If you are using a GPU then lower the GPU Layers until the model works.   
   - If you have changed the context length it may be too large.  
+- It's possible there's a bug or problem with your specific setup. Please check [issues](../../issues), [discussions](../../discussions) or talk to us on [Discord](https://discord.gg/4M2QFmTt2k).
 </details>
 
 <details>
