@@ -30,7 +30,7 @@ However, the most important folder is what you've set as [Download Path][downloa
 
 2. Follow through the steps of the wizard. This should remove all installed application files.
 
-3. You may have to remove the desktop icon, as well.
+3. It should have deleted the GPT4All shortcut on your desktop, as well. If not, remove it yourself.
 
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
    locations mentioned above for a complete wipe.  
@@ -67,7 +67,7 @@ However, the most important folder is what you've set as [Download Path][downloa
 
 2. Follow through the steps of the wizard. This should remove all installed application files.
 
-3. You may have to remove the desktop icon, as well.
+3. Check that it has also removed the `GPT4All.desktop` file in your Desktop folder.
 
 4. Optional: Remove the folder which was set as [Download Path][download-path] and delete all other file system
    locations mentioned above for a complete wipe.  
