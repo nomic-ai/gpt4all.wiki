@@ -65,10 +65,10 @@ with model.chat_session():
     for token in model.generate("What is the capital of France?", streaming=True):
         tokens.append(token)
     print(tokens)
-
-    for token in model.generate("﻿What is the highest mountain in South America?", streaming=True):
+    # output to console:
+    for token in model.generate("What is the highest mountain in South America?", streaming=True):
         print(token, end='')
-        print()
+    print()
 ```
 Which may produce output similar to:
 ```
