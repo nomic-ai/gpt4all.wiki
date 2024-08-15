@@ -66,7 +66,7 @@ with model.chat_session():
         tokens.append(token)
     print(tokens)
 
-    for token in model.genereate("﻿What is the highest mountain in South America?", streaming=True):
+    for token in model.generate("﻿What is the highest mountain in South America?", streaming=True):
         print(token, end='')
         print()
 ```
