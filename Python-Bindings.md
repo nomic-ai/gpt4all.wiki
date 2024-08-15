@@ -51,24 +51,29 @@ produces one-off exchanges without memory. The session also uses templates. See 
 
 # Options & Parameters
 ## Streaming Generations
-To interact with GPT4All responses as the model generates, use the `streaming=True` parameter during generation. This changes the output you
-receive from a _string_ to a Python [_generator iterator_](https://docs.python.org/3/glossary.html#term-generator-iterator).
+To interact with GPT4All responses as the model generates, use the `streaming=True` parameter during generation. This changes the returned
+type from a _string_ to a Python [_generator iterator_](https://docs.python.org/3/glossary.html#term-generator-iterator).
 
 
 ### Streaming Example
-Note the `for`-loop:
+Note the `for`-loops:
 ``` py
 from gpt4all import GPT4All
 model = GPT4All('Phi-3-mini-4k-instruct.Q4_0.gguf')
 tokens = []
 with model.chat_session():
-for token in model.generate("What is the capital of France?", streaming=True):
-    tokens.append(token)
-print(tokens)
+    for token in model.generate("What is the capital of France?", streaming=True):
+        tokens.append(token)
+    print(tokens)
+
+    for token in model.genereate("﻿What is the highest mountain in South America?", streaming=True):
+        print(token, end='')
+        print()
 ```
 Which may produce output similar to:
 ```
 [' The', ' capital', ' of', ' France', ' is', ' Paris', '.']
+﻿The highest mountain in South America is Aconcagua, which is also considered the highest peak outside of Asia.
 ```
 
 
