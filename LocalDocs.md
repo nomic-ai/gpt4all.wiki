@@ -1,3 +1,5 @@
+To get started with LocalDocs, you should first have a look at the [documentation](https://docs.gpt4all.io/gpt4all_desktop/localdocs.html).
+
 So you want to make sure each file type you need the LLM to read is listed here.  
 ![Screenshot 2024-07-28 075448](https://github.com/user-attachments/assets/78d56c36-e680-4bd9-ab07-ee808a47bb2c)  
 The list is comma separated you should add each extension in that format. (no,comma,at,the,end)  
