@@ -9,12 +9,19 @@ Sometimes things don't go as planned, and that's where we're here to help you tr
     - In the Task Manager find the running application and right click it, then choose one "Switch to, Bring to front, Maximize".  
 </details>
 <details>
-<summary>It is crashing when I load a model in the chat window!</summary>  
+<summary>It is crashing...</summary>
+...when I load a model in the chat window!  
 
 - Ensure you have not exceeded the available memory for your device.  
   - If you are using a GPU then lower the GPU Layers until the model works.   
   - If you have changed the context length it may be too large.  
-- It's possible there's a bug or problem with your specific setup. Please check [issues](../issues), [discussions](../discussions) or talk to us on [Discord](https://discord.gg/4M2QFmTt2k).
+- It's possible there's a bug or problem with your specific setup. Please check [issues](../issues), [discussions](../discussions) or talk to us on 
+
+...when I'm embedding localdocs!
+- Ensure you aren't overheating your PC. Keep an eye on that CPU temperature!
+- Use CUDA if you have an Nvidia GPU this will run embeddings much faster and won't use the slow CPU.
+
+[Discord](https://discord.gg/4M2QFmTt2k).
 </details>
 
 <details>
