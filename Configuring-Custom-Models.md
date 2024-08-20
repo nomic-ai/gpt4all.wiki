@@ -5,7 +5,8 @@
 
 Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
 - We will refer to a "Download" as being any model that you found using the "Add Models" feature. 
-- A "Sideload" is any model you get somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
+- A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories). 
+  - Such as the [GPT4All-Community at Hugging Face](https://huggingface.co/GPT4All-Community)
 
 ## 1. Finding the model
 #### Don't download it yet!
