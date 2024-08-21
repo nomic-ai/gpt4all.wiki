@@ -23,7 +23,21 @@ Sometimes things don't go as planned, and that's where we're here to help you tr
 
 [Discord](https://discord.gg/4M2QFmTt2k).
 </details>
+<details>
+<summary>It is running but I get a network error.</summary>  
+The screenshot below is from a fresh install while offline. The "Add Models" page uses an internet connection.  
 
+![Screenshot 2024-08-20 163658](https://github.com/user-attachments/assets/355be299-a0cf-40e5-afb6-01ae770ca1e7)
+
+- You are offline or there is a firewall blocking your internet connection.
+  - Many third party firewalls will block an "untrusted" program.
+  - Public firewalls may block access to this feature.
+    - If you live in China you may find this affects you.
+
+This software is installed on your computer and does not require internet to run, though you will need to retrieve the files somehow.  
+[See this entry in the WIKI about "Sideloading" and configuring custom models.](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models)
+
+</details>
 <details>
 <summary>Error Loading Models</summary>  
 
