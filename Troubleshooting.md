@@ -30,7 +30,8 @@ The screenshot below is from a fresh install while offline. The "Add Models" pag
 ![Screenshot 2024-08-20 163658](https://github.com/user-attachments/assets/355be299-a0cf-40e5-afb6-01ae770ca1e7)
 
 - You are offline or there is a firewall blocking your internet connection.
-  - Many third party firewalls will block an "untrusted" program.
+  - Many third-party firewalls will block an "untrusted" program.
+    - You will want a firewall rule set to "Allow" for this program to access the internet if you wish to use any network features.
   - Public firewalls may block access to this feature.
     - If you live in China you may find this affects you.
 
