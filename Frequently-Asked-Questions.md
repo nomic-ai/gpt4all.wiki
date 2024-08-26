@@ -1,4 +1,36 @@
 <details>
+<summary>Can you recommend the best model?</summary>  
+<a id="recommended"></a>  
+There are many "best" models for many situations. The factors of what is best for you depends on the following.
+
+- How much effort you want to put into setting it up.
+  - If you want it all done for you "asap"
+    - Scroll through our "Add Models" list without using the keyword search function. The models are pre-configured and ready to use.
+  - If you want to get a custom one and configure it yourself. These are NOT configured; [we have a WIKI explaining how to do this.](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models)
+    - Download using the keyword search function through our "Add Models" page to find models from Hugging Face. 
+    - Sideload from some other website. 
+- Amount of memory you have to use.
+  - GPU memory "vRAM" is limited, determine how much your GPU has to use.
+    - Use a model that is less than half the size of your vRAM.
+  - System memory "RAM" is slow when used with large models.
+    - Smaller models will run faster, newer or larger models will produce better output.
+- What you need the model to do.
+  - The models working with GPT4All are made for generating text.
+    - Multi-lingual models are better at certain languages.
+    - Coding models are better at understanding code.
+    - Agentic or Function/Tool Calling models will use tools made available to them. (upcoming functionality)
+    - Instruct models are better at being directed for tasks.
+    - Chat models are good for conversational purposes.
+    - Uncensored models are good for roleplaying or story writing.
+      - These come in various forms and are derived from the Chat or Instruct variants.
+- Look at benchmarks to get an idea of which does what better.
+  - Here are [explanations of benchmarks.](https://github.com/nomic-ai/gpt4all/wiki/Benchmarks-Explained)
+  - [HuggingFace-leaderboards](https://huggingface.co/collections/open-llm-leaderboard/the-big-benchmarks-collection-64faca6335a7fc7d4ffe974a) 
+  - [LLM Leaderboard List](https://llm.extractum.io/static/llm-leaderboards)
+  - [An "ultimate-guide-to-llm-leaderboards"](https://theainotebook.substack.com/p/the-ultimate-guide-to-llm-leaderboards)
+
+</details>
+<details>
 <summary>Where are the default directories for models and settings?</summary>  
 <a id="default-directories"></a>  
 
