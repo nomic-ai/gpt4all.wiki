@@ -27,17 +27,15 @@ There are many "best" models for many situations. The factors of what is best fo
   - [An "ultimate-guide-to-llm-leaderboards"](https://theainotebook.substack.com/p/the-ultimate-guide-to-llm-leaderboards)
 
 ### Where are the default directories for models and settings?
-
-  #### Windows
-  * Settings directory: ```C:\Users\%USERNAME%\AppData\Roaming\nomic.ai```
-  * Models directory: ```C:\Users\%USERNAME%\AppData\Local\nomic.ai\GPT4All```
-  #### Mac
-  * Settings directory: ```/Users/{username}/.config/gpt4all.io```
-  * Models directory: ```/Users/{username}/Library/Application Support/nomic.ai/GPT4All```
-  ### Linux
-  * Settings directory: ```/home/{username}/.config/nomic.ai```
-  * Models directory: ```/home/{username}/.local/share/nomic.ai/GPT4All```
-
+   #### Windows
+   * Settings directory: ```C:\Users\%USERNAME%\AppData\Roaming\nomic.ai```
+   * Models directory: ```C:\Users\%USERNAME%\AppData\Local\nomic.ai\GPT4All```
+   #### Mac
+   * Settings directory: ```/Users/{username}/.config/gpt4all.io```
+   * Models directory: ```/Users/{username}/Library/Application Support/nomic.ai/GPT4All```
+   #### Linux
+   * Settings directory: ```/home/{username}/.config/nomic.ai```
+   * Models directory: ```/home/{username}/.local/share/nomic.ai/GPT4All```
 
 ### Explain the Model settings, what are they for?
 
@@ -52,7 +50,6 @@ There are many "best" models for many situations. The factors of what is best fo
 Experience how settings like Temperature, Top K, Top P, Min P change model behavior in [this live example](https://artefact2.github.io/llm-sampling/index.xhtml)  
 
 ### It is running slow, what can I do about that?
-  
 Find the right number of [GPU layers in the model settings](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models#gpu-layers). If you have a small amount of GPU memory you will want to start low and move up until the model wont load. Then use the last known good setting. 
 Make sure the model has GPU support.  
  - Vulkan supports f16, Q4_0, Q4_1 models with GPU. (some models won't have any GPU support)
