@@ -14,6 +14,14 @@ Advanced: I like having many snippets. I set them individually lower in size. (B
   
 ![Screenshot 2024-07-28 075505](https://github.com/user-attachments/assets/5eab9a7a-1385-4611-9c37-733b7bc12b75)  
   
+The more snippets you use the longer a response will take.
+ - 1 snippet took me 4 seconds.
+ - 10 snippets took me 30 seconds.
+ - 20 doubled that time to 60 seconds.
+ - 40 more than doubled that time again to 129 seconds.  
+
+Take care when deciding how much information you want it to retrieve.
+
 This is what happens when your model is not configured to handle your LocalDocs settings.  
 ![Screenshot 2024-07-28 080442](https://github.com/user-attachments/assets/16528f80-076d-410c-ac97-ed64e27d0f4a)  
 
