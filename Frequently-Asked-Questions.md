@@ -1,24 +1,21 @@
-<details>
-<summary>Can you recommend the best model?</summary>  
-<a id="recommended"></a>  
-There are many "best" models for many situations. The factors of what is best for you depends on the following.
-
+### Can you recommend the best model?
+There are many "best" models for many situations. The factors of what is best for you depends on the following:
 - How much effort you want to put into setting it up.
   - If you want it all done for you "asap"
     - Scroll through our "Add Models" list without using the keyword search function. The models are pre-configured and ready to use.
   - If you want to get a custom one and configure it yourself. These are NOT configured; [we have a WIKI explaining how to do this.](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models)
     - Download using the keyword search function through our "Add Models" page to find models from Hugging Face. 
     - Sideload from some other website. 
-- Amount of memory you have to use.
-  - GPU memory "vRAM" is limited, determine how much your GPU has to use.
-    - Use a model that is less than half the size of your vRAM.
-  - System memory "RAM" is slow when used with large models.
-    - Smaller models will run faster, newer or larger models will produce better output.
+- [Hardware requirements](https://github.com/nomic-ai/gpt4all/wiki#what-hardware-is-recommended)
+  - As a general rule of thump:
+    - Smaller models require less memory (RAM or VRAM) and will run faster.
+    - Larger models require more memory and will run slower, but outperform in terms of capabilities and produce better output.
+    - Newer models tend to outperform older models to such a degree that sometimes smaller newer models outperform larger older models.
 - What you need the model to do.
   - The models working with GPT4All are made for generating text.
     - Multi-lingual models are better at certain languages.
     - Coding models are better at understanding code.
-    - Agentic or Function/Tool Calling models will use tools made available to them. (upcoming functionality)
+    - Agentic or Function/Tool Calling models will use tools made available to them.
     - Instruct models are better at being directed for tasks.
     - Chat models are good for conversational purposes.
     - Uncensored models are good for roleplaying or story writing.
@@ -29,10 +26,7 @@ There are many "best" models for many situations. The factors of what is best fo
   - [LLM Leaderboard List](https://llm.extractum.io/static/llm-leaderboards)
   - [An "ultimate-guide-to-llm-leaderboards"](https://theainotebook.substack.com/p/the-ultimate-guide-to-llm-leaderboards)
 
-</details>
-<details>
-<summary>Where are the default directories for models and settings?</summary>  
-<a id="default-directories"></a>  
+### Where are the default directories for models and settings?
 
   #### Windows
   * Settings directory: ```C:\Users\%USERNAME%\AppData\Roaming\nomic.ai```
@@ -43,10 +37,9 @@ There are many "best" models for many situations. The factors of what is best fo
   ### Linux
   * Settings directory: ```/home/{username}/.config/nomic.ai```
   * Models directory: ```/home/{username}/.local/share/nomic.ai/GPT4All```
-</details>
 
-<details>
-<summary>Explain these model settings, what are they for?</summary> 
+
+### Explain the Model settings, what are they for?
 
 - Temperature: This controls the randomness of predictions, lower values make the model more deterministic, while higher values increase randomness.  
 
@@ -58,11 +51,7 @@ There are many "best" models for many situations. The factors of what is best fo
 
 Experience how settings like Temperature, Top K, Top P, Min P change model behavior in [this live example](https://artefact2.github.io/llm-sampling/index.xhtml)  
 
-
-</details>
-<details>
-<summary>It is running slow, what can I do about that?</summary>  
-<a id="slow"></a>  
+### It is running slow, what can I do about that?
   
 Find the right number of [GPU layers in the model settings](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models#gpu-layers). If you have a small amount of GPU memory you will want to start low and move up until the model wont load. Then use the last known good setting. 
 Make sure the model has GPU support.  
@@ -70,4 +59,3 @@ Make sure the model has GPU support.
  - Cuda supports all gguf formats. (some models won't have any GPU support)  
 
 Ensure you are using the GPU if you have one. See "Settings > Application : Device" Make sure it is set to use either Vulkan or Cuda.
-</details>
