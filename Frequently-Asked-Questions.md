@@ -9,7 +9,7 @@ There are many "best" models for many situations. The factors of what is best fo
     - Sideload from some other website.
 - [Hardware requirements](https://github.com/nomic-ai/gpt4all/wiki#what-hardware-is-recommended)
   - As a general rule of thump:
-    - Smaller models require less memory (RAM or VRAM) and will run faster.
+    - Smaller models (in terms of parameter size) require less memory (RAM or VRAM) and will run faster.
     - Larger models require more memory and will run slower, but outperform in terms of capabilities and produce better output.
     - Newer models tend to outperform older models to such a degree that sometimes smaller newer models outperform larger older models.
     - Check out https://llm.extractum.io/ to find models that fit into your RAM or VRAM.
