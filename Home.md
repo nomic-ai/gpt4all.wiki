@@ -38,6 +38,22 @@ GPT4All is designed for Windows, macOS, and Linux users.
       - Vulkan Backend
          - will run .gguf quantized models of fp16, Q4_0, Q4_1.
 
+Feature matrix:
+
+
+|								| **CPU (AVX/AVX2)** |**CPU (ARM NEON)** | **Metal**| **Vulkan/Kompute (Nvidia, AMD)**	| **Cuda (Nvidia)**				|
+|:-----------------------------	|:------------------:|:-----------------:|:--------:|:---------------------:|:---------------------:|
+| **GGUF<br> Q4_0, Q4_1 & F16**	| ✅					|🚫					|❓			|✅						|✅						|
+| **GGUF<br> K-quants**			| ✅					|🚫					|❓			|🚫						|✅						|
+| **GGUF<br> I-quants**			| ✅ 🐢				|🚫					|❓			|🚫						|✅🐢					|
+| **GGUF<br> K cache quants**	| ❓					|🚫					|❓			|❓						|❓						|
+| **Multi-GPU**					| N/A				|N/A				|❓			|❓						|❓						|
+
+* ✅: feature works
+* 🚫: feature does not work
+* ❓: unknown, please contribute if you can test it youself
+* 🐢: feature is slow
+
 ### Where can I find the Installers?
 - [Download the GPT4All installer for Windows](https://gpt4all.io/installers/gpt4all-installer-win64.exe)
 - [Download the GPT4All installer for macOS](https://gpt4all.io/installers/gpt4all-installer-darwin.dmg)
