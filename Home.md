@@ -40,7 +40,7 @@ GPT4All is designed for Windows, macOS, and Linux users.
 
 #### Feature matrix:
 
-|								| **CPU (AVX/AVX2)** |**CPU (ARM NEON)** | **Metal**| **Vulkan/Kompute**	| **Cuda**				|
+|								| **CPU (AVX/AVX2)** |**CPU (ARM NEON)** | **Metal**| **Vulkan/Kompute (AMD/Nvidia)**	| **Cuda (Nvidia)**				|
 |:-----------------------------	|:------------------:|:-----------------:|:--------:|:---------------------:|:---------------------:|
 | **GGUF<br> Q4_0, Q4_1 & F16**	| ✅					|🚫					|✅			|✅						|✅						|
 | **GGUF<br> K-quants**			| ✅					|🚫					|✅			|🚫						|✅						|
