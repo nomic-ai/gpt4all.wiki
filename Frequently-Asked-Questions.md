@@ -2,15 +2,17 @@
 There are many "best" models for many situations. The factors of what is best for you depends on the following:
 - How much effort you want to put into setting it up.
   - If you want it all done for you "asap"
-    - Scroll through our "Add Models" list without using the keyword search function. The models are pre-configured and ready to use.
-  - If you want to get a custom one and configure it yourself. These are NOT configured; [we have a WIKI explaining how to do this.](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models)
-    - Download using the keyword search function through our "Add Models" page to find models from Hugging Face. 
-    - Sideload from some other website. 
+    - Scroll through our "Add Models" list within the app. The models are pre-configured and ready to use.
+  - If you want to get a custom model and configure it yourself. These are NOT pre-configured; [we have a WIKI explaining how to do this.](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models)
+    - Download models provided by the [GPT4All-Community](https://huggingface.co/GPT4All-Community).
+    - Download using the keyword search function through our "Add Models" page to find all kinds of models from Hugging Face.
+    - Sideload from some other website.
 - [Hardware requirements](https://github.com/nomic-ai/gpt4all/wiki#what-hardware-is-recommended)
   - As a general rule of thump:
     - Smaller models require less memory (RAM or VRAM) and will run faster.
     - Larger models require more memory and will run slower, but outperform in terms of capabilities and produce better output.
     - Newer models tend to outperform older models to such a degree that sometimes smaller newer models outperform larger older models.
+    - Check out https://llm.extractum.io/ to find models that fit into your RAM or VRAM.
 - What you need the model to do.
   - The models working with GPT4All are made for generating text.
     - Multi-lingual models are better at certain languages.
