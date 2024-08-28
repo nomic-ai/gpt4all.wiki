@@ -38,7 +38,7 @@ GPT4All is designed for Windows, macOS, and Linux users.
       - Vulkan Backend
          - will run .gguf quantized models of fp16, Q4_0, Q4_1.
 
-Feature matrix:
+#### Feature matrix:
 
 
 |								| **CPU (AVX/AVX2)** |**CPU (ARM NEON)** | **Metal**| **Vulkan/Kompute (Nvidia, AMD)**	| **Cuda (Nvidia)**				|
