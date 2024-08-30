@@ -19,12 +19,15 @@ It is strongly recommended to use custom models from the [GPT4All-Community repo
 ### Downloading a custom model
 > [!WARNING]
 > - Do not click the "Download" button, as that one is buggy at present time (GPT4All version 3.2.1).
-> - The model down below (QuantFactory/Phi-3-mini-128k-instruct-GGUF) is an example of a bad model that is not compatible with GPT4All version 3.2.1 (something is wrong).
+> - The GGUF model down below ([QuantFactory/Phi-3-mini-128k-instruct-GGUF](https://huggingface.co/QuantFactory/Phi-3-mini-128k-instruct-GGUF)) is an example of a bad model that is not compatible with GPT4All version 3.2.1 (something is wrong), so do not download it just yet! You can find a working version of this model at the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
 
 Once you have found a model, click "More info can be found <u>here.</u>", which in this example brings you to huggingface.
 
 ![image](https://github.com/user-attachments/assets/b37629fa-f5bd-466d-a488-fcd787bbea5c)
 ![image](https://github.com/user-attachments/assets/079f6d85-069f-49e0-b675-09cf4983eaf2)
+![image](https://github.com/user-attachments/assets/3dff651e-5a75-4819-85fe-782ec0450972)
+![image](https://github.com/user-attachments/assets/0855f9e1-8cf4-4ee7-abb1-4ee65e8c1464)
+![image](https://github.com/user-attachments/assets/a74fe4eb-0696-4c91-b58c-ee2b57200517)
 
 ## Configuring the model
 
