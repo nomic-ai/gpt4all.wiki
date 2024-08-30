@@ -1,41 +1,37 @@
 > [!WARNING]
-> Here is a good example of a bad model. (somethings wrong)  
-> We will now walk through configuration of a Downloaded model, this is required for it to (possibly) work.  
-> Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
+> - We will now walk through the steps of finding, downloading and configuring a custom model. All these steps are required for it to (possibly) work.
+> - Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
 
 Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
 - We will refer to a "Download" as being any model that you found using the "Add Models" feature.
 - A custom model is one that is not provided in the default models list within GPT4All. Using the search bar in the Explore models page will yield custom models that require to be configured manually by the user.
-- A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories). 
+- A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
 
 ## 1. Finding and downloading a custom model
-#### Finding a model within GPT4All
+#### Finding a model (within GPT4All)
+
 Open GPT4All and click on "Find models". In this example, we use the "Search bar" in the [Explore Models](https://docs.gpt4all.io/gpt4all_desktop/models.html#explore-models) window. Typing anything into the search bar will search HuggingFace and return a list of custom models. As an example, down below, we type "GPT4All-Community", which will find models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
 
 ![image](https://github.com/user-attachments/assets/748479a2-7f96-46ae-ad2a-ba0f4b6940e4)
 
-At present time, it is strongly recommended to use models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community), which can be found using the search feature in the explore models page or alternatively can be sideload, but be aware, that those also have to be configured manually.
-
+It is strongly recommended to use custom models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community), which can be found using the search feature in the explore models page or alternatively can be sideload, but be aware, that those also have to be configured manually.
 
 #### Downloading a custom model
 > [!WARNING]
-> Do not click the "Download" button, as that one is buggy at present time (GPT4All version 3.2.1)
+> - Do not click the "Download" button, as that one is buggy at present time (GPT4All version 3.2.1).
+> - The model down below (QuantFactory/Phi-3-mini-128k-instruct-GGUF) is an example of a bad model that is not compatible with GPT4All version 3.2.1 (something is wrong).
 
 Once you have found a model, click "More info can be found <u>here.</u>", which in this example brings you to huggingface.
 
-![Screenshot 2024-07-28 130430](https://github.com/user-attachments/assets/0f0444fc-2f14-41df-acb0-6790d42b6931)  
-
-![image](https://github.com/user-attachments/assets/492ddbf4-be7c-4190-9f3f-7082e4f3b10c)
-
-
-
+![image](https://github.com/user-attachments/assets/b37629fa-f5bd-466d-a488-fcd787bbea5c)
+![image](https://github.com/user-attachments/assets/079f6d85-069f-49e0-b675-09cf4983eaf2)
 
 ## 2. Configuring the model
 
-### Finding the configuration - In the Model Card
+### Finding the configuration (in the Model Card)
 Here, you find the information that you need to configure the model.
 (This model may be outdated, it may have been a failed experiment, it may not yet be compatible with GPT4All, it may be dangerous, it may also be GREAT!)
-  
+
 - You need to know the Prompt Template.  
 - You need to know the maximum context (128k)
 - You need to know if there is a problem. See the community tab and look.
@@ -53,19 +49,18 @@ This could be a good helpful template. Hopefully this works. Keep in mind:
     - The models are trained using these tokens, which is why you must use them for the model to work.
     - The model uploader may not understand this either and can fail to provide a good model or a mismatching template.
 
-### (Optional) Finding the configuration - In the configuration files
-
+### (Optional) Finding the configuration (in the configuration files)
 Apart from the model card, there are three files that could hold relevant information for running the model.  
 For more information see [Advanced Topics: Configuration files Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/#configuration-files-explained)  
 - config.json
 - tokenizer_config.json
 - generation_config.json
 
-Check config.json to find the capabilities (such as the maximum context length) of the model.
-Check generation_config.json to find out about the original chat template. Especially useful, if the model author failed to provide a template. Is it missing from the model training, or just the model card?
-Check all three files, you need to cross-check, if the model uses the proper beginning of string (bos) and end of string (eos) tokens.
+Check config.json to find the capabilities (such as the maximum context length) of the model and any bos and eos that were used during model training or finetuning.
+Check generation_config.json to find out about any further bos and eos that were used during training or finetuning.
+Check tokenizer_config.json to find out about the recommended chat template, which is necessary to craft our prompt template. Especially useful, if the model author failed to provide a template in the model card. Is it missing from the model training, or just the model card?
+Check all three files, you need to cross-check, if the tokenizer_config.json contains the proper beginning of string (bos) and end of string (eos) tokens to be compatible with GPT4All.
 ![image](https://github.com/user-attachments/assets/9f72a714-3d68-4851-8334-f81aabac01f8)
-
 
 ### Drafting the System Prompt and Chat Template
 
@@ -482,4 +477,4 @@ Finally lets look at the config.json file. When a model is loaded this is what i
 ```
 Well here are all the things the model believes to be true. We can see it is also wrong. The model believes ``"eos_token_id": 2,`` will stop the generation, but it was trained to use ``"eos_token_id": 7,`` which the chat template is telling us to use. It is also found in the special_tokens_map.json so it will be protected for this purpose.  
 
-Now you know why your model won't work, hopefully you [didn't download it yet!](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models#dont-download-it-yet)
+Now you know why your model won't work, hopefully you didn't download it yet!
