@@ -4,7 +4,7 @@
 
 Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
 - We will refer to a "Download" as being any model that you found using the "Add Models" feature.
-- A custom model is one that is not provided in the default models list within GPT4All. Using the search bar in the Explore models page will yield custom models that require to be configured manually by the user.
+- A custom model is one that is not provided in the default models list within GPT4All. Using the search bar in the "Explore Models" window will yield custom models that require to be configured manually by the user.
 - A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
 
 ## Finding and downloading a custom model
