@@ -7,7 +7,7 @@ Whether you "Sideload" or "Download" a custom model you must configure it to wor
 - A custom model is one that is not provided in the default models list within GPT4All. Using the search bar in the Explore models page will yield custom models that require to be configured manually by the user.
 - A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
 
-## 1. Finding and downloading a custom model
+## Finding and downloading a custom model
 #### Finding a model (within GPT4All)
 
 Open GPT4All and click on "Find models". In this example, we use the "Search bar" in the [Explore Models](https://docs.gpt4all.io/gpt4all_desktop/models.html#explore-models) window. Typing anything into the search bar will search HuggingFace and return a list of custom models. As an example, down below, we type "GPT4All-Community", which will find models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
@@ -26,7 +26,7 @@ Once you have found a model, click "More info can be found <u>here.</u>", which 
 ![image](https://github.com/user-attachments/assets/b37629fa-f5bd-466d-a488-fcd787bbea5c)
 ![image](https://github.com/user-attachments/assets/079f6d85-069f-49e0-b675-09cf4983eaf2)
 
-## 2. Configuring the model
+## Configuring the model
 
 ### Finding the configuration (in the Model Card)
 Here, you find the information that you need to configure the model.
@@ -71,21 +71,21 @@ Check all three files, you need to cross-check, if the tokenizer_config.json con
 
 At this step, we need to combine the chat template that we found in the model card with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example). If you looked into the tokenizer_config.json, see [Advanced Topics: Jinja2 Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#jinja2-explained)
 
-#### Model specific syntax:
+#### Model specific syntax
 
 Special tokens like `<|user|>` will say the user is about to talk. `<|end|>` will tell the llm we are done with that, now continue on.  
 
-#### GPT4All syntax:
+#### GPT4All syntax
 - We use `%1` as placeholder for the content of the users prompt.
 - We use `%2` as placholder for the content of the models response.
   
 That example prompt should (in theory) be compatible with GPT4All, it will look like this for you...
-##### System Prompt:
+##### System Prompt
 ```
 <|system|>
 You are a helpful AI assistant.<|end|>
 ```
-##### Chat Prompt Template:
+##### Chat Prompt Template
 ```
 <|user|>
 %1<|end|>
@@ -109,9 +109,9 @@ The prompt template will tell the model what is happening and when.
 ![image](https://github.com/user-attachments/assets/777c0ff0-33a1-4c63-8319-b00b7479efd6)
 
 
-## 3. Settings
+## Settings
 
-### The Defaults:  
+### Defaults
 The default settings are a good safe place to start. The default and provides good output for most models. For instance, you can't blow up your RAM on only 2048 context and you can always increase it to whatever the model supports.
 
 ### Context Length
@@ -139,8 +139,7 @@ These settings are model independent. They are only for the GPT4All environment.
 The rest of these are special settings that need more training and experience to learn. They don't need to be changed most of the time.
 
 **You should now have a fully configured model I hope it works for you!**  
-# Advanced Topics  
-
+## Advanced Topics  
 Read on for more advanced topics such as:  
 - Jinja2  
   - Explain Jinja2 templates and how to decode them for use in Gpt4All.  
