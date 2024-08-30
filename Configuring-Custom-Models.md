@@ -4,26 +4,33 @@
 > Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
 
 Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
-- We will refer to a "Download" as being any model that you found using the "Add Models" feature. 
+- We will refer to a "Download" as being any model that you found using the "Add Models" feature.
+- A custom model is one that is not provided in the default models list within GPT4All. Using the search bar in the Explore models page will yield custom models that require to be configured manually by the user.
 - A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories). 
-  - Such as the [GPT4All-Community at Hugging Face](https://huggingface.co/GPT4All-Community)
 
-## 1. Finding the model
-#### Don't download it yet!
-In this example, we use the "Search" feature of GPT4All.  
-![image](https://github.com/user-attachments/assets/f1e4c526-cb72-4ccb-b309-771df73280a6)  
-Typing the name of a custom model will search HuggingFace and return results.
-- A custom model is one that is not provided in the default models list by GPT4All.  
-- Any time you use the "search" feature you will get a list of custom models.
+## 1. Finding and downloading a custom model
+#### Finding a model within GPT4All
+Open GPT4All and click on "Find models". In this example, we use the "Search bar" in the [Explore Models](https://docs.gpt4all.io/gpt4all_desktop/models.html#explore-models) window. Typing anything into the search bar will search HuggingFace and return a list of custom models. As an example, down below, we type "GPT4All-Community", which will find models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
+
+![image](https://github.com/user-attachments/assets/748479a2-7f96-46ae-ad2a-ba0f4b6940e4)
+
+At present time, it is strongly recommended to use models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community), which can be found using the search feature in the explore models page or alternatively can be sideload, but be aware, that those also have to be configured manually.
+
+
+#### Downloading a custom model
+> [!WARNING]
+> Do not click the "Download" button, as that one is buggy at present time (GPT4All version 3.2.1)
+
+Once you have found a model, click "More info can be found <u>here.</u>", which in this example brings you to huggingface.
 
 ![Screenshot 2024-07-28 130430](https://github.com/user-attachments/assets/0f0444fc-2f14-41df-acb0-6790d42b6931)  
 
-## 2. Finding the remote repository where the model is hosted
-Click "More info can be found HERE.", which in this example brings you to huggingface.
 ![image](https://github.com/user-attachments/assets/492ddbf4-be7c-4190-9f3f-7082e4f3b10c)
 
 
-## 3. Configuring the model
+
+
+## 2. Configuring the model
 
 ### Finding the configuration - In the Model Card
 Here, you find the information that you need to configure the model.
@@ -107,7 +114,7 @@ The prompt template will tell the model what is happening and when.
 ![image](https://github.com/user-attachments/assets/777c0ff0-33a1-4c63-8319-b00b7479efd6)
 
 
-## 4. Settings
+## 3. Settings
 
 ### The Defaults:  
 The default settings are a good safe place to start. The default and provides good output for most models. For instance, you can't blow up your RAM on only 2048 context and you can always increase it to whatever the model supports.
