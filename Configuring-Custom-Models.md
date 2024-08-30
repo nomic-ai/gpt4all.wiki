@@ -8,7 +8,7 @@ Whether you "Sideload" or "Download" a custom model you must configure it to wor
 - A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
 
 ## Finding and downloading a custom model
-#### Finding a model (within GPT4All)
+### Finding a model (within GPT4All)
 
 Open GPT4All and click on "Find models". In this example, we use the "Search bar" in the [Explore Models](https://docs.gpt4all.io/gpt4all_desktop/models.html#explore-models) window. Typing anything into the search bar will search HuggingFace and return a list of custom models. As an example, down below, we type "GPT4All-Community", which will find models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
 
@@ -16,7 +16,7 @@ Open GPT4All and click on "Find models". In this example, we use the "Search bar
 
 It is strongly recommended to use custom models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community), which can be found using the search feature in the explore models page or alternatively can be sideload, but be aware, that those also have to be configured manually.
 
-#### Downloading a custom model
+### Downloading a custom model
 > [!WARNING]
 > - Do not click the "Download" button, as that one is buggy at present time (GPT4All version 3.2.1).
 > - The model down below (QuantFactory/Phi-3-mini-128k-instruct-GGUF) is an example of a bad model that is not compatible with GPT4All version 3.2.1 (something is wrong).
@@ -149,7 +149,7 @@ Read on for more advanced topics such as:
   - Explain the .Json files used to make the gguf.
   - Explain how the tokens work.
 
-## Jinja2 Explained
+### Jinja2 Explained
 
 I see you are looking at a Jinja2 template.  
 Breaking down a Jinja2 template is fairly straight forward if you can follow a few rules.   
@@ -232,7 +232,7 @@ A Chat Template:
 Why didn't it work? It looks like it's all good!  
 Hint: You probably did it right and the model is not built properly. You can find out by following the next segment below.
 
-## Configuration files Explained
+### Configuration files Explained
 
 So, the model you got from some stranger on the internet didn't work like you expected it to?  
 They probably didn't test it. They probably don't know it won't work for everyone else.  
