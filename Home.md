@@ -13,18 +13,18 @@ GPT4All is designed for Windows, macOS, and Linux users.
    * **Memory**: At least 8 GB of system RAM.
    * **OS**: A recent Operating System...
      - Windows 10 or later
-     - macOS High Sierra (10.13) or later
+     - macOS Monterey 12.6 or later
      - Ubuntu 22.04 LTS or later
 
 ### What hardware is recommended?
 #### RAM
 **Have enough of it, because ...**
-   - the large language model (LLM) should fit into RAM completely. Reason being: Trying to load a model that does not fit into your RAM triggers your machine to utilize the swap space (assuming there is one) on your harddrive (SSD/HDD) and that will slow down speed of inference substantially. In short: RAM is faster than your harddrive (HDD/SSD).
+   - the large language model (LLM) should fit into RAM completely. Reason being: Trying to load a model that does not fit into your RAM triggers your machine to utilize the swap space (assuming there is one) on your hard drive (SSD/HDD) and that will slow down speed of inference substantially. In short: RAM is faster than your hard drive (HDD/SSD).
    - chatting with the model adds to the context, which is mapped into RAM. The longer the conversation, the more RAM is required.
    - more RAM will allow you to run larger models with larger context.
 #### GPU
 **Have one with lots of VRAM, because ...**
-   - GPU are very fast at inferenceing LLMs and in most cases faster than a regular CPU / RAM combo.
+   - GPU are very fast at inferencing LLMs and in most cases faster than a regular CPU / RAM combo.
    - We recommend at least 8GB of VRAM.
 
 **Have one that is supported by the GPU backends:**
@@ -50,7 +50,7 @@ GPT4All is designed for Windows, macOS, and Linux users.
 
 * ✅: feature works
 * 🚫: feature does not work
-* ❓: unknown, please contribute if you can test it youself
+* ❓: unknown, please contribute if you can test it yourself
 * 🐢: feature is slow
 
 ### Where can I find the Installers?
@@ -66,7 +66,7 @@ We're here to help!<br>
 * See our website [documentation](https://docs.gpt4all.io/).
 * Report issues and bugs at [GPT4All GitHub Issues](https://github.com/nomic-ai/gpt4all/issues).
 * Join the GitHub [Discussions](https://github.com/nomic-ai/gpt4all/discussions)
-* Ask questions in our discord chanels
+* Ask questions in our discord channels
   - [support-bot](https://discord.com/channels/1076964370942267462/1207774219002183730)
   - [gpt4all-help-windows](https://discord.com/channels/1076964370942267462/1090651132390543400)
   - [gpt4all-help-linux](https://discord.com/channels/1076964370942267462/1093558720690143283)
