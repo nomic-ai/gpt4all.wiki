@@ -1,5 +1,6 @@
 > [!WARNING]
 > - We will now walk through the steps of finding, downloading and configuring a custom model. All these steps are required for it to (possibly) work.
+> - Jinja templates are complicated this wiki is written for advanced users.
 > - Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
 
 Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
@@ -20,43 +21,33 @@ It is strongly recommended to use custom models from the [GPT4All-Community repo
 > - The GGUF model below ([GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF](https://huggingface.co/GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF)) is an example of a custom model which at the time of this tutorial required rewriting the jinja template for jinja2cpp compatibility.
 > - You will find that most custom models will require similar work for the jinja template.
 
-A GPT4All-Community model may have a compatible jinja2cpp template, click "More info can be found <u>here.</u>", which in this example brings you to HuggingFace.
+A GPT4All-Community model may have a compatible jinja2cpp template, click "More info can be found <u>here.</u>" which brings you to the HuggingFace Model Card.  
+![Screenshot 2025-01-30 103929](https://github.com/user-attachments/assets/b62eda1b-4ff1-4dfd-b08c-b8f0e20fb7fa)
 
 ## Configuring the model
-
-### Finding the configuration (in the Model Card)
-Here, you find the information that you need to configure the model.
-(This model may be outdated, it may have been a failed experiment, it may not yet be compatible with GPT4All, it may be dangerous, it may also be GREAT!)
-
-- You need to know the Prompt Template.  
-- You need to know the maximum context (128k)
-- You need to know if there is a problem. See the community tab and look.
-
-![image](https://github.com/user-attachments/assets/612edd95-8c54-4980-bc62-051bb41d695f)  
-Maybe this won't affect you. Though it's a good place to find out.  
-
-So next, let's find that template... Hopefully the model authors were kind and included it.
-![image](https://github.com/user-attachments/assets/3d67eac1-77df-48cb-a41d-2bc76e5330d2)  
-This could be a good helpful template. Hopefully this works. Keep in mind:
- - The model authors may not have tested their own model
+Keep in mind:
+ - Some repos may not have fully tested the model provided.
  - The model authors may not have bothered to change the model configuration files from finetuning to inferencing workflows.
  - Even if they show you a template it may be wrong.
  - Each model has its own tokens and its own syntax. 
     - The models are trained using these tokens, which is why you must use them for the model to work.
-    - The model uploader may not understand this either and can fail to provide a good model or a mismatching template.
+    - The model uploader may not understand this either and can fail to provide a good model or a mismatching template.  
 
-### (Optional) Finding the configuration (in the configuration files)
-Apart from the model card, there are three files that could hold relevant information for running the model.  
-For more information see [Advanced Topics: Configuration files Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/#configuration-files-explained)  
-- config.json
-- tokenizer_config.json
-- generation_config.json
+### Look at the Model Card
+Here, you find information that you need to configure the model and understand it better.
+(A model may be outdated, it may have been a failed experiment, it may not yet be compatible with GPT4All, it may be dangerous, it may also be GREAT!)
 
-Check config.json to find the capabilities (such as the maximum context length) of the model and any bos and eos that were used during model training or finetuning.
-Check generation_config.json to find out about any further bos and eos that were used during training or finetuning.
-Check tokenizer_config.json to find out about the recommended chat template, which is necessary to craft our prompt template. Especially useful, if the model author failed to provide a template in the model card. Is it missing from the model training, or just the model card?
-Check all three files, you need to cross-check, if the tokenizer_config.json contains the proper beginning of string (bos) and end of string (eos) tokens to be compatible with GPT4All.
-![image](https://github.com/user-attachments/assets/9f72a714-3d68-4851-8334-f81aabac01f8)
+- You should learn the maximum context for the model.
+- You need to know if there is a problem. See the community tab and look.
+
+![Screenshot 2025-01-30 103638](https://github.com/user-attachments/assets/86a1cf16-4040-488e-93ae-0c615525fb3f)  
+Maybe this won't affect you. Though it's a good place to find out.  
+
+GPT4All uses jinja2cpp which is not fully compatible with python based jinja that is included in models.  
+
+![Screenshot 2025-01-30 102101](https://github.com/user-attachments/assets/942754f8-e4e1-4346-9cdc-2a0b6b83fff8)
+
+Using the wrong template will cause problems. You may be lucky and get some output but it could be better. Maybe you will get nothing at all.
 
 ### Drafting the System Prompt and Chat Template
 
