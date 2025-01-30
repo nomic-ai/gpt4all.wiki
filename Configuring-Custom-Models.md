@@ -4,30 +4,23 @@
 
 Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
 - We will refer to a "Download" as being any model that you found using the "Add Models" feature.
-- A custom model is one that is not provided in the default models list within GPT4All. Using the search bar in the "Explore Models" window will yield custom models that require to be configured manually by the user.
+- A custom model is one that is not provided within the "GPT4All" default models list in the "Explore Models" window. Custom models usually require configuration by the user.
 - A "Sideload" is any model you get from somewhere else and then put in [the models directory](https://github.com/nomic-ai/gpt4all/wiki/Frequently-Asked-Questions#default-directories).
 
 ## Finding and downloading a custom model
 ### Finding a model (within GPT4All)
 
-Open GPT4All and click on "Find models". In this example, we use the "Search bar" in the [Explore Models](https://docs.gpt4all.io/gpt4all_desktop/models.html#explore-models) window. Typing anything into the search bar will search HuggingFace and return a list of custom models. As an example, down below, we type "GPT4All-Community", which will find models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
+Open GPT4All and click on "Find models". In this example, we use "HuggingFace" in the [Explore Models](https://docs.gpt4all.io/gpt4all_desktop/models.html#explore-models) window. Searching HuggingFace here will return a list of custom GGUF models. As an example, down below, we type "GPT4All-Community", which will find models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
 
-![image](https://github.com/user-attachments/assets/748479a2-7f96-46ae-ad2a-ba0f4b6940e4)
+![Screenshot 2025-01-30 093256](https://github.com/user-attachments/assets/e084ad6c-895b-4964-bed7-b97b2259f04c)
 
-It is strongly recommended to use custom models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community), which can be found using the search feature in the explore models page or alternatively can be sideload, but be aware, that those also have to be configured manually.
+It is strongly recommended to use custom models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community), which can be found using the search feature in the explore models page or alternatively can be sideloaded, but be aware, that those also have to be configured manually.
 
 ### Downloading a custom model
-> [!WARNING]
-> - Do not click the "Download" button, as that one is buggy at present time (GPT4All version 3.2.1).
-> - The GGUF model down below ([QuantFactory/Phi-3-mini-128k-instruct-GGUF](https://huggingface.co/QuantFactory/Phi-3-mini-128k-instruct-GGUF)) is an example of a bad model that is not compatible with GPT4All version 3.2.1 (something is wrong), so do not download it just yet! You can find a working version of this model at the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community).
+> - The GGUF model below ([GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF](https://huggingface.co/GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF)) is an example of a custom model which at the time of this tutorial required rewriting the jinja template for jinja2cpp compatibility.
+> - You will find that most custom models will require similar work for the jinja template.
 
-Once you have found a model, click "More info can be found <u>here.</u>", which in this example brings you to huggingface.
-
-![image](https://github.com/user-attachments/assets/b37629fa-f5bd-466d-a488-fcd787bbea5c)
-![image](https://github.com/user-attachments/assets/079f6d85-069f-49e0-b675-09cf4983eaf2)
-![image](https://github.com/user-attachments/assets/3dff651e-5a75-4819-85fe-782ec0450972)
-![image](https://github.com/user-attachments/assets/0855f9e1-8cf4-4ee7-abb1-4ee65e8c1464)
-![image](https://github.com/user-attachments/assets/a74fe4eb-0696-4c91-b58c-ee2b57200517)
+A GPT4All-Community model may have a compatible jinja2cpp template, click "More info can be found <u>here.</u>", which in this example brings you to HuggingFace.
 
 ## Configuring the model
 
