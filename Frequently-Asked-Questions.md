@@ -8,7 +8,7 @@ There are many "best" models for many situations. The factors of what is best fo
     - Download using the keyword search function through our "Add Models" page to find all kinds of models from Hugging Face.
     - Sideload from some other website.
 - [Hardware requirements](https://github.com/nomic-ai/gpt4all/wiki#what-hardware-is-recommended)
-  - As a general rule of thump:
+  - As a general rule of thumb:
     - Smaller models require less memory (RAM or VRAM) and will run faster.
     - Larger models require more memory and will run slower, but outperform in terms of capabilities and produce better output.
     - Newer models tend to outperform older models to such a degree that sometimes smaller newer models outperform larger older models.
@@ -43,7 +43,8 @@ There are many "best" models for many situations. The factors of what is best fo
    - Temperature: This controls the randomness of predictions, lower values make the model more deterministic, while higher values increase randomness.  
    - Top K: This limits the sampling pool to the most probable tokens. For example, if K=50, only the 50 most likely tokens are considered for the next word prediction.  
    - Top P: The model looks at all possible next tokens and picks the smallest group of tokens that together have a total probability of at least this percentage. For instance, a setting of "1" will include 100% of all probable tokens. If P=0.9, it includes the fewest number of tokens with a combined probability of at least 90%. The lower this number is set towards 0 the less tokens will be included in the set the model will use next.  
-   - Min P: This sets a minimum probability threshold for individual tokens. The remaining selected tokens have a combined probability of 100%. A setting of "1" will include only 1 token with a probability if 100%. A much lower setting like P=0.05, includes the smallest number of tokens with a probability greater than 5%.
+   - Min P: This sets a minimum probability threshold for individual tokens. The remaining selected tokens have a combined probability of 100%. A setting of "1" will include only 1 token with a probability if 100%. A much lower setting like P=0.05, includes the smallest number of tokens with a probability greater than 5%.  
+   - GPU Layers: An LLM consists of many layers. To run an LLM faster you need to fit as many layers in GPU memory (vRAM) as possible. To determine if a model will fit you will compare the available vRAM to the model size. If your model is smaller (8gb) than your vRAM (16gb) it can hold all of them. If not, you will need to reduce the number of "GPU Layers" until it will load.
 
 Experience how settings like Temperature, Top K, Top P, Min P change model behavior in [this live example](https://artefact2.github.io/llm-sampling/index.xhtml).
 
