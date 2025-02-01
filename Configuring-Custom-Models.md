@@ -1,6 +1,6 @@
 > [!WARNING]
 > - We will now walk through the steps of finding, downloading and configuring a custom model. All these steps are required for it to (possibly) work.
-> - Jinja templates are complicated this wiki is written for advanced users.
+> - Jinja2 templates are complicated this wiki is written for advanced users.
 > - Models found on Huggingface or anywhere else are "unsupported" you should follow this guide before asking for help.  
 
 Whether you "Sideload" or "Download" a custom model you must configure it to work properly.  
@@ -18,10 +18,10 @@ Open GPT4All and click on "Find models". In this example, we use "HuggingFace" i
 It is strongly recommended to use custom models from the [GPT4All-Community repository](https://huggingface.co/GPT4All-Community), which can be found using the search feature in the explore models page or alternatively can be sideloaded, but be aware, that those also have to be configured manually.
 
 ### Downloading a custom model
-> - The GGUF model below ([GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF](https://huggingface.co/GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF)) is an example of a custom model which at the time of this tutorial required rewriting the jinja template for jinja2cpp compatibility.
-> - You will find that most custom models will require similar work for the jinja template.
+> - The GGUF model below ([GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF](https://huggingface.co/GPT4All-Community/DeepSeek-R1-Distill-Llama-8B-GGUF)) is an example of a custom model which at the time of this tutorial required rewriting the jinja2 template for minja compatibility.
+> - You will find that most custom models will require similar work for the jinja2 template.
 
-A GPT4All-Community model may have a compatible jinja2cpp template, click "More info can be found <u>here.</u>" which brings you to the HuggingFace Model Card.  
+A GPT4All-Community model may have a compatible minja template, click "More info can be found <u>here.</u>" which brings you to the HuggingFace Model Card.  
 ![Screenshot 2025-01-30 103929](https://github.com/user-attachments/assets/b62eda1b-4ff1-4dfd-b08c-b8f0e20fb7fa)
 
 ## Configuring the model
@@ -43,7 +43,7 @@ Here, you find information that you need to configure the model and understand i
 ![Screenshot 2025-01-30 103638](https://github.com/user-attachments/assets/86a1cf16-4040-488e-93ae-0c615525fb3f)  
 Maybe this won't affect you. Though it's a good place to find out.  
 
-GPT4All uses jinja2cpp which is not fully compatible with python based jinja that is included in models.  
+GPT4All uses minja which is not fully compatible with python based jinja2 that is included in models.  
 
 ![Screenshot 2025-01-30 102101](https://github.com/user-attachments/assets/942754f8-e4e1-4346-9cdc-2a0b6b83fff8)
 
@@ -58,44 +58,32 @@ Using the wrong template will cause problems. You may be lucky and get some outp
 
 At this step, we need to combine the chat template that we found in the model card with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example). If you looked into the tokenizer_config.json, see [Advanced Topics: Jinja2 Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#jinja2-explained)
 
-#### Model specific syntax
+#### Model specific tokens
 
 Special tokens like `<|user|>` will say the user is about to talk. `<|end|>` will tell the llm we are done with that, now continue on.  
 
-#### GPT4All syntax
-- We use `%1` as placeholder for the content of the users prompt.
-- We use `%2` as placholder for the content of the models response.
+#### GPT4All special operators
+2025/1/31 what specific operators exist now and what do they do? (wiki writers note)
   
 That example prompt should (in theory) be compatible with GPT4All, it will look like this for you...
 ##### System Prompt
+You need a clean prompt without any jinja2:
 ```
-<|system|>
-You are a helpful AI assistant.<|end|>
+You are a helpful AI assistant.
 ```
-##### Chat Prompt Template
+You could get complicated and write a little json that the llm will interpret to dictate behavior.
 ```
-<|user|>
-%1<|end|>
-<|assistant|>
-%2<|end|>
-```
-
-You can see how the template will inject the messages you type where the %1 goes.
-You can add something fun in there if you want to... Now the chat knows my name!  
-```
-<|user|>
-3Simplex:%1<|end|>
-<|assistant|>
-%2<|end|>
-```  
-This works because we are using this template when we send the information to the LLM, anything inside those tags will be sent.  
-  
-The system prompt will define the behavior of the model when you chat. You can say "Talk like a pirate, and be sure to keep your bird quite!"  
-The prompt template will tell the model what is happening and when.  
-  
-![image](https://github.com/user-attachments/assets/777c0ff0-33a1-4c63-8319-b00b7479efd6)
-
-
+{
+ "talking_guidelines": {
+   "format": "Communication happens before or after thoughts.",
+   "description": "All outward communication must be outside of a thought either before or after the think tags."
+  },
+ "thinking_guidelines": {
+   "format": "<think>All my thoughts must happen inside think tags.</think>",
+   "description": "All internal thoughts of the character MUST be enclosed within these tags.  This includes reactions, observations, internal monologues, and any other thought processes.  Do not output thoughts outside of these tags. The tags themselves should not be modified. The content within the tags should be relevant."
+ }
+}
+```    
 ## Settings
 
 ### Defaults
