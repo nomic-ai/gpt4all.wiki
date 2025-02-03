@@ -56,16 +56,6 @@ Using the wrong template will cause problems. You may be lucky and get some outp
 > You can imagine them to be like magic spells.  
 > Your magic won't work if you say the wrong word. It won't work if you say it at the wrong place or time.  
 
-At this step, we need to combine the chat template that we found in the model card with a special syntax that is compatible with the GPT4All-Chat application (The format shown in the above screenshot is only an example). If you looked into the tokenizer_config.json, see [Advanced Topics: Jinja2 Explained](https://github.com/nomic-ai/gpt4all/wiki/Configuring-Custom-Models/_edit#jinja2-explained)
-
-#### Model specific tokens
-
-Special tokens like `<|user|>` will say the user is about to talk. `<|end|>` will tell the llm we are done with that, now continue on.  
-
-#### GPT4All special operators
-2025/1/31 what specific operators exist now and what do they do? (wiki writers note)
-  
-That example prompt should (in theory) be compatible with GPT4All, it will look like this for you...
 ##### System Prompt
 You need a clean prompt without any jinja2:
 ```
@@ -104,7 +94,7 @@ I will use 4192 which is 4k of a response. I like allowing for a great response 
 ### GPU Layers
 This is one that you need to think about if you have a small GPU or a big model.  
 ![image](https://github.com/user-attachments/assets/06100be3-2c62-471d-8e16-262cd919d03d)  
-This will be set to load all layers on the GPU. You may need to use less to get the model to work for you.  
+This will be set to load all layers on the GPU. You may need to use less to get the model to work for your GPU.  
 
 ### Chat Name Prompt and SuggestedFollowUp Prompt
 These settings are model independent. They are only for the GPT4All environment. You can play with them all you like.  
@@ -113,101 +103,10 @@ These settings are model independent. They are only for the GPT4All environment.
 ### The other settings (ToDo)
 The rest of these are special settings that need more training and experience to learn. They don't need to be changed most of the time.
 
-**You should now have a fully configured model I hope it works for you!**  
-## Advanced Topics  
-Read on for more advanced topics such as:  
-- Jinja2  
-  - Explain Jinja2 templates and how to decode them for use in Gpt4All.  
-  - Explain how the tokens work in the templates.  
-- Configuration Files Explained  
-  - Explain why the model is now configured but still doesn't work.  
-  - Explain the .Json files used to make the gguf.
-  - Explain how the tokens work.
-
-### Jinja2 Explained
-
-I see you are looking at a Jinja2 template.  
-Breaking down a Jinja2 template is fairly straight forward if you can follow a few rules.   
-
-You must keep the tokens as written in the Jinja2 and strip out all of the other syntax etc.
-Also try to watch for mistakes here. Sometimes they fail to input a functional Jinja2 template.
-The Jinja2 must have the following tokens:
- - role beginning identifier tag
- - role ending identifier tag
- - roles  
- 
- Sometimes they are combined into one like this <|user|> which indicates both a role and a beginning tag.
-
- Let's start at the beginning of this Jinja2.  
- ```
-> {% set loop_messages = messages %}
-> {% for message in loop_messages %}
->     {% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}
-```
-
-Most of this has to be removed because it's irrelevant to the LLM unless we get a Jinja2 parser from some nice contributor.  
-We keep this ``<|start_header_id|>`` as it states it is the starting header for the role.  
-We translate this ``+ message['role'] +`` into the role to be used for the template.  
-
-You will have to figure out what the role names used by this model are, but these are the common ones.  
-Sometimes the roles will be shown in the Jinja2 sometimes it won't.
- - system (if model supports a system prompt)  
-   - look for something like "if role system"
- - user or human (sometimes)  
- - assistant or model (sometimes)  
-  
-We keep this ``<|end_header_id|>``  
-We keep this ``\n\n`` which translates into one new line (press enter) for each ``\n`` you see. (two in this case)  
-Now we will translate ``message['content']`` into the variable used by GPT4All.  
-- ``%1`` for user messages  
-- ``%2`` for assistant replies  
-We keep this ``<|eot_id|>`` which indicates the end of whatever the role was doing.  
-
-Now we have our "content" from this Jinja2 block. ``{% set content = '<|start_header_id|>' + message['role'] + '<|end_header_id|>\n\n'+ message['content'] | trim + '<|eot_id|>' %}`` and we removed all the extra stuff.
-
- From what I can tell GPT4all sends the BOS automatically and waits for the LLM to send the EOS in return.  
- - BOS will tell the LLM where it begins generating a new message from. You can skip the BOS token.  
- - "content" is also sent automatically by GPT4all. You can skip this ``content``. (not to be confused with ``message['content']``)  
-This whole section is not used by the GPT4All template.  
-```
-    {% if loop.index0 == 0 %}
-        {% set content = bos_token + content %}
-    {% endif %}
-    {{ content }}
-{% endfor %}
-```
-Finally, we get to the part that shows a role defined for the "assistant". The way it is written implies the other one above is for either a system or user role. (Probably both because it would simply show "user" if it wasn't dual purpose.)  
-This is left open ended for the model to generate from this point on forward. As we can see from its absence the LLM is expected to provide an ``eos`` tag when it is done generating.  Follow the same rules as we did above.
-```
-{% if add_generation_prompt %}
-    {{ '<|start_header_id|>assistant<|end_header_id|>\n\n' }}
-{% endif %}
-```
-This also provides us with an implied confirmation of how it should all look when it's done.  
-
-
-We will break this into two parts for GPT4All.  
-A System Prompt:  (There is no variable you will just write what you want in it.)
-```
-<|start_header_id|>system<|end_header_id|>
-
-YOUR CUSTOM SYSTEM PROMPT TEXT HERE<|eot_id|>
-
-```
-A Chat Template:  
-```
-<|start_header_id|>user<|end_header_id|>
-
-%1<|eot_id|>
-<|start_header_id|>assistant<|end_header_id|>
-
-%2
-```
-
-Why didn't it work? It looks like it's all good!  
-Hint: You probably did it right and the model is not built properly. You can find out by following the next segment below.
-
 ### Configuration files Explained
+- Explain why the model is now configured but still doesn't work.  
+- Explain the .Json files used to make the gguf.
+- Explain how the tokens work.
 
 So, the model you got from some stranger on the internet didn't work like you expected it to?  
 They probably didn't test it. They probably don't know it won't work for everyone else.  
